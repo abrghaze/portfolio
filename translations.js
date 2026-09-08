@@ -1,703 +1,403 @@
-// ===== Portfolio Translations =====
-const translations = {
+"use strict";
+
+window.portfolioTranslations = {
     en: {
-        // Navigation
-        nav_home: "Home",
-        nav_about: "About",
-        nav_skills: "Skills",
+        brand_role: "AI & Information Systems Engineer",
+        nav_work: "Projects",
         nav_experience: "Experience",
-        nav_projects: "Projects",
-        nav_certifications: "Certifications",
+        nav_credentials: "Credentials",
         nav_contact: "Contact",
-        nav_cta: "Let's Talk",
-        
-        // Hero Section
-        hero_badge: "Available for opportunities",
-        hero_greeting: "Hello, I'm",
-        hero_build: "I build",
-        hero_description: `AI Engineer trained at <strong>ENSAO</strong>, specializing in <strong>AI</strong>,
-            <strong>Information Systems Governance</strong>, and <strong>Business Intelligence</strong>.
-            I build multi-agent automation, RAG workflows, and data-driven systems that turn complex
-            business processes into reliable digital solutions.`,
-        hero_projects: "Projects",
-        hero_certifications: "Certifications",
-        hero_experience: "Years of Experience",
-        hero_view_work: "View My Work",
-        hero_get_in_touch: "Get In Touch",
-
-        // Typed words
-        typed_words: ["Multi-Agent Automation", "RAG Workflows", "AI Solutions", "Data Platforms", "BI Dashboards"],
-
-        // About Section
-        about_tag: "About Me",
-        about_title: "Passionate about turning data into impact",
-        about_years: "Years of Study",
-        about_intro: `I'm an <strong>AI Engineer</strong> with a <strong>Bac+5 State Engineering Degree</strong> from
-            <strong>ENSAO</strong> (École Nationale des Sciences Appliquées d'Oujda), with a specialization in
-            <strong>AI and Governance of Information Systems</strong>.`,
-        about_p1: `My work combines a governance-minded view of information systems with hands-on experience in
-            <strong>multi-agent automation</strong>, <strong>RAG</strong>, <strong>Data Science</strong>, and <strong>Business Intelligence</strong>.
-            I focus on transforming complex business needs into useful, maintainable digital solutions.`,
-        about_p2: `From automating client integration deliverables to building predictive models and BI dashboards,
-            I like projects where technical rigor meets operational value. My goal is to deliver reliable systems
-            that are clear for teams, useful for clients, and ready to evolve.`,
-        about_location: "Casablanca, Morocco",
-        about_languages: "Arabic (Native), French (Advanced), English (Professional)",
-        about_download_cv: "Download CV",
-
-        // Skills Section
-        skills_tag: "Skills & Expertise",
-        skills_title: "Technologies I work with",
-        skills_ds: "Data Science & AI",
-        skills_bi: "BI & Big Data",
-        skills_web: "Web Development",
-        skills_erp: "ERP & CRM",
-
-        // Experience Section
-        exp_tag: "Experience",
-        exp_title: "Professional Journey",
-        exp_current: "Current",
-        exp_pfe_date: "February 2026 - August 2026",
-        exp_pfe_title: "AI Engineer (Final-Year Internship)",
-        exp_pfe_company: "Tessi Oujda",
-        exp_pfe_project: "Multi-agent orchestrator for client integration automation",
-        exp_pfe_task1: "Designed a LangGraph-based multi-agent orchestrator to automate repetitive client integration tasks for Digital Invoice workflows",
-        exp_pfe_task2: "Built a RAG and document chunking approach to analyze DSF documents and provide agents with the right functional context",
-        exp_pfe_task3: "Automated professional deliverables: test workbooks, Excel transfer matrices, and XML/JRXML coherence reports",
-        exp_pfe_task4: "Developed Recette, Transfer, and JasperReports modules with Python, FastAPI, React, TypeScript, and Ollama",
-        exp_te_date: "July 2025 - September 2025",
-        exp_te_title: "Data Engineer & Data Scientist",
-        exp_te_company: "TE Connectivity",
-        exp_te_project: "PFA: Development of an Intelligent Competency Analysis System",
-        exp_te_task1: "Implemented automated ETL pipelines for HR data collection and cleaning using Python, Pandas, and Airflow",
-        exp_te_task2: "Designed and built a Data Warehouse with PostgreSQL for centralized data storage",
-        exp_te_task3: "Developed profile recommendation algorithms using Scikit-learn for intelligent competency matching",
-        exp_adn_date: "July 2024 - August 2024",
-        exp_adn_title: "Data Analyst & BI",
-        exp_adn_company: "Agence de Développement du Nord",
-        exp_adn_project: "Design of institutional project monitoring dashboards",
-        exp_adn_task1: "Led data migration and structured the data warehouse using Talend and Python",
-        exp_adn_task2: "Developed interactive KPI dashboards and decision-support reports with Power BI and DAX",
-        exp_adn_task3: "Optimized SQL queries to significantly improve dashboard display performance",
-        exp_ensao_date: "2021 - 2026",
-        exp_ensao_title: "State Engineering Degree (Bac+5)",
-        exp_ensao_company: "ENSAO - École Nationale des Sciences Appliquées d'Oujda",
-        exp_ensao_project: "AI and Governance of Information Systems",
-        exp_ensao_desc: "Integrated preparatory cycle followed by the engineering cycle. Specialization in AI and Information Systems Governance with focus on intelligent automation, Data Science, BI, and ERP/CRM systems.",
-        exp_bac_date: "2021",
-        exp_bac_title: "Baccalauréat in Physical Sciences",
-        exp_bac_company: "Lycée Ali Ben Berry - Taza",
-        exp_bac_project: "Mention: Très Bien (Highest Honors)",
-        // Projects Section
-        proj_tag: "Portfolio",
-        proj_title: "Featured Projects",
-        proj_description: "A collection of my work spanning AI, Machine Learning, and Full-Stack Development",
-        proj_filter_all: "All",
-        proj_filter_ai: "AI/ML",
-        proj_filter_web: "Full-Stack",
-        proj_filter_data: "Data Science",
-        proj_filter_crm: "CRM/ERP",
-        proj_view_github: "View All on GitHub",
-        
-        // Project Cards
-        proj1_title: "Smart Supply Chain",
-        proj1_desc: "AI-Powered Sales Forecasting & Stock Optimization for Odoo. Complete solution with LSTM & Prophet models achieving 87% accuracy on 90-day predictions, with an interactive Plotly Dash dashboard and REST API handling 50k+ transactions.",
-        proj_conge_title: "Gestion de Congé",
-        proj_conge_desc: "A comprehensive Leave Management Application built on Salesforce CRM platform. Streamlines employee leave requests, approvals, and tracking with automated workflows, custom objects, and intuitive dashboards for HR management.",
-        proj2_title: "Car Damage Detection AI",
-        proj2_desc: "End-to-end deep learning solution for automated vehicle damage assessment using YOLOv8 instance segmentation. Achieves 72% mAP50 with multi-class classification for dents, scratches, cracks, and broken glass.",
-        proj3_title: "Smart Skill Matrix",
-        proj3_desc: "Comprehensive skill management and objective tracking system with multi-role authentication, real-time notifications, email microservice, and interactive analytics dashboard for organizational performance monitoring.",
-        proj4_title: "Noqta - School Management",
-        proj4_desc: "Complete school management system with 4 user roles (Director, Teacher, Student, Parent), grade management, attendance tracking, and real-time notification system for academic performance monitoring.",
-        proj5_title: "House Price Predictor",
-        proj5_desc: "End-to-end Machine Learning pipeline with ZenML for price prediction. Features automated data preparation, model training, experiment tracking with MLflow, and API deployment for direct utilization.",
-        proj6_title: "Movie Recommendation Engine",
-        proj6_desc: "Collaborative filtering recommendation system using SVD algorithm on the MovieLens 1M dataset. Features hyperparameter optimization with the Surprise library and comparative model evaluation.",
-        
-        // Certifications Section
-        cert_tag: "Credentials",
-        cert_title: "Certifications & Achievements",
-        cert_professional: "Professional Certificate",
-        cert_certified: "Certified Professional",
-        
-        // Contact Section
-        contact_tag: "Get In Touch",
-        contact_title: "Let's Work Together",
-        contact_description: "I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!",
-        contact_email: "Email",
-        contact_phone: "Phone",
-        contact_location: "Location",
-        contact_your_name: "Your Name",
-        contact_your_email: "Your Email",
-        contact_subject: "Subject",
-        contact_message: "Message",
-        contact_placeholder_name: "John Doe",
-        contact_placeholder_email: "john@example.com",
-        contact_placeholder_subject: "How can I help you?",
-        contact_placeholder_message: "Your message...",
-        contact_send: "Send Message",
-        
-        // Footer
-        footer_desc: "AI Engineer focused on multi-agent automation, RAG, data science, and information systems governance.",
-        footer_links: "Quick Links",
-        footer_connect: "Connect",
-        footer_rights: "All rights reserved.",
-        footer_built: "Built with",
-        footer_and: "and lots of",
-        
-        // Scroll
-        scroll: "Scroll"
+        nav_resume: "Résumé",
+        a11y_primary_nav: "Primary navigation",
+        a11y_mobile_nav: "Mobile navigation",
+        a11y_language_switch: "Choose page language",
+        a11y_core_areas: "Core areas",
+        a11y_hero_visual: "From real-world inputs to useful AI products",
+        a11y_tessi_workflow: "TESSI document automation workflow",
+        a11y_project_filters: "Filter projects",
+        a11y_project_summary: "Project summary",
+        availability: "Open to AI engineering opportunities",
+        hero_eyebrow: "Applied AI engineering · RAG · computer vision",
+        hero_title: "I build AI systems people can <em>inspect, use and trust.</em>",
+        hero_lede: "AI Engineer with experience building confidential document automation, recommendation systems and computer vision products from data pipeline to interface.",
+        hero_projects: "Explore selected projects",
+        hero_cv: "Open my résumé",
+        focus_agents: "Generative AI & agents",
+        focus_vision: "Vision & recommendation",
+        focus_data: "Data products & MLOps",
+        hero_location: "Casablanca, Morocco",
+        map_title: "How I create value",
+        map_documents: "Documents",
+        map_images: "Images",
+        map_events: "User & business events",
+        map_engine_label: "Intelligence layer",
+        map_engine: "Models + retrieval + rules",
+        map_engine_note: "Tested, explainable and connected to the product",
+        map_decisions: "Decisions",
+        map_automation: "Automation",
+        map_experience: "Useful experience",
+        proof_experience: "professional experiences",
+        proof_projects: "public projects",
+        proof_credentials: "professional credentials",
+        proof_languages: "site languages",
+        spotlight_kicker: "PROFESSIONAL AI EXPERIENCE",
+        spotlight_title: "A confidential RAG system built for <em>real integration work.</em>",
+        spotlight_intro: "At TESSI, I designed a local multi-agent application that analyzes business and technical documents, helps prepare integration deliverables, and keeps human validation in the workflow.",
+        spotlight_note: "This summary describes the architecture and my role only. It contains no client data or confidential outputs.",
+        spotlight_link: "View professional experience",
+        spotlight_step_one: "Bring in documents",
+        spotlight_step_one_detail: "Business and technical files enter a controlled local workflow.",
+        spotlight_step_two: "Retrieve context",
+        spotlight_step_two_detail: "Extraction, chunking and retrieval ground each specialist task.",
+        spotlight_step_three: "Assist and review",
+        spotlight_step_three_detail: "Agents prepare outputs while validation, logs and monitoring keep work traceable.",
+        cap_kicker: "WHAT I DO",
+        cap_title: "I build the path from <em>idea to useful system.</em>",
+        cap_intro: "I combine applied AI, data engineering, product development and reliable delivery to build complete systems.",
+        cap_ai_title: "Applied AI",
+        cap_ai_desc: "Recommendation, retrieval, agents and computer vision designed around a real user decision.",
+        cap_data_title: "Data products",
+        cap_data_desc: "Pipelines that preserve quality, history and context before information reaches a model or dashboard.",
+        cap_product_title: "Product engineering",
+        cap_product_desc: "APIs, mobile and web experiences that turn technical capability into a clear workflow.",
+        cap_reliability_title: "Reliable delivery",
+        cap_reliability_desc: "Testing, audit trails, privacy and deterministic controls for dependable production workflows.",
+        work_kicker: "SELECTED WORK",
+        work_title: "Selected projects, <em>with the evidence first.</em>",
+        work_intro: "Three AI case studies lead the collection. Open any project for its workflow, implementation details and public repository.",
+        work_hint: "Open project case study",
+        filter_all: "All work",
+        filter_ai: "AI & ML",
+        filter_data: "Data",
+        filter_product: "Product",
+        project_count_label: "projects",
+        experience_kicker: "EXPERIENCE",
+        experience_title: "AI shaped by <em>real operations.</em>",
+        experience_intro: "Three environments taught me to connect technical work with documents, people, reporting cycles and business constraints.",
+        experience_cv: "Read the full résumé",
+        role_tessi: "AI Engineer · Final-year internship",
+        role_tessi_desc: "Built a confidential local multi-agent and RAG system that analyzes client documents and assists with integration deliverables, validation and monitoring.",
+        role_te: "Data Engineer & Data Scientist",
+        role_te_desc: "Created HR data pipelines, a PostgreSQL warehouse and skill-matching workflows to make capability gaps and development priorities visible.",
+        role_adn: "Data Analyst & BI",
+        role_adn_desc: "Structured institutional project data and designed Power BI reports that made progress, budgets and decision indicators easier to follow.",
+        education_title: "State Engineering Degree · AI & Information Systems",
+        education_desc: "Five-year engineering program combining AI, data science, BI, enterprise systems and information-systems governance.",
+        credentials_kicker: "CREDENTIALS",
+        credentials_title: "Credentials across <em>AI, data and cloud.</em>",
+        credentials_intro: "Verifiable credentials supporting the same areas shown in my work: data, generative AI, vector search, cloud delivery and business systems.",
+        google_credentials: "Data & business intelligence",
+        oracle_credentials: "Cloud AI & engineering",
+        more_providers: "More providers",
+        business_credentials: "Business systems & delivery",
+        contact_kicker: "LET’S TALK",
+        contact_title: "Looking for an engineer who can connect <em>AI, data and product?</em>",
+        contact_intro: "I’m open to AI engineering, applied machine learning and data-product roles in Morocco or remote teams.",
+        contact_email: "Email me",
+        contact_cv: "Résumé",
+        form_kicker: "CONTACT FORM",
+        form_title: "Send a message",
+        form_note: "Share a role, project or question.",
+        form_name: "Your name",
+        form_name_placeholder: "Your name",
+        form_email: "Your email",
+        form_email_placeholder: "you@example.com",
+        form_subject: "Subject",
+        form_subject_placeholder: "Role, collaboration or project",
+        form_message: "Message",
+        form_message_placeholder: "Write your message here...",
+        form_submit: "Send message",
+        form_sending: "Sending your message...",
+        form_success: "Message sent. Thank you — I’ll reply soon.",
+        form_error: "The message could not be sent. Please email me directly.",
+        theme_dark: "Switch to dark mode",
+        theme_light: "Switch to light mode",
+        footer_note: "Applied AI · Data systems · Product engineering",
+        back_top: "Back to top",
+        dialog_back: "Back to projects",
+        dialog_repository: "Open repository",
+        dialog_share: "Copy project link",
+        dialog_share_copied: "Project link copied",
+        dialog_share_prompt: "Copy this project link",
+        dialog_challenge: "The challenge",
+        dialog_solution: "What I built",
+        dialog_value: "Outcome",
+        dialog_flow_kicker: "HOW THE PROJECT WORKS",
+        dialog_flow_title: "From input to useful outcome",
+        dialog_flow_note: "Follow the flow from input to outcome",
+        dialog_proof_kicker: "PROJECT EVIDENCE",
+        dialog_proof_title: "Implementation highlights",
+        dialog_contribution: "My contribution",
+        dialog_highlights: "Important details",
+        dialog_stack: "Tools used",
+        card_open: "View project story",
+        card_flow: "How it works",
+        source_collaborative: "Collaborative repository"
     },
-    
     fr: {
-        // Navigation
-        nav_home: "Accueil",
-        nav_about: "À Propos",
-        nav_skills: "Compétences",
+        brand_role: "Ingénieur IA & Systèmes d’Information",
+        nav_work: "Projets",
         nav_experience: "Expérience",
-        nav_projects: "Projets",
-        nav_certifications: "Certifications",
+        nav_credentials: "Certifications",
         nav_contact: "Contact",
-        nav_cta: "Discutons",
-        
-        // Hero Section
-        hero_badge: "Disponible pour des opportunités",
-        hero_greeting: "Bonjour, je suis",
-        hero_build: "Je crée",
-        hero_description: `Ingénieur IA formé à l'ENSAO, spécialisé en <strong>IA</strong>,
-            <strong>gouvernance des systèmes d'information</strong> et <strong>Business Intelligence</strong>.
-            Je conçois des automatisations multi-agents, des workflows RAG et des systèmes data fiables
-            pour transformer les processus métier complexes en solutions digitales utiles.`,
-        hero_projects: "Projets",
-        hero_certifications: "Certifications",
-        hero_experience: "Année d'expérience",
-        hero_view_work: "Voir Mes Projets",
-        hero_get_in_touch: "Me Contacter",
-
-        // Typed words
-        typed_words: ["Automatisations Multi-Agents", "Workflows RAG", "Solutions IA", "Plateformes Data", "Tableaux de Bord BI"],
-
-        // About Section
-        about_tag: "À Propos",
-        about_title: "Passionné par la transformation des données en impact",
-        about_years: "Années d'études",
-        about_intro: `Je suis <strong>ingénieur IA</strong>, titulaire d'un <strong>diplôme d'ingénieur d'État (Bac+5)</strong> de
-            l'<strong>ENSAO</strong> (École Nationale des Sciences Appliquées d'Oujda), avec une spécialisation en
-            <strong>IA et gouvernance des systèmes d'information</strong>.`,
-        about_p1: `Mon parcours combine une vision de la gouvernance des systèmes d'information avec une pratique concrète de
-            l'<strong>automatisation multi-agents</strong>, du <strong>RAG</strong>, de la <strong>Data Science</strong> et de la <strong>BI</strong>.
-            Je transforme des besoins métier complexes en solutions digitales utiles et maintenables.`,
-        about_p2: `De l'automatisation des livrables d'intégration client aux modèles prédictifs et tableaux de bord BI,
-            j'aime les projets où la rigueur technique sert une valeur opérationnelle claire. Mon objectif est de livrer des systèmes fiables,
-            compréhensibles pour les équipes et utiles pour les clients.`,
-        about_location: "Casablanca, Maroc",
-        about_languages: "Arabe (Natif), Français (Avancé), Anglais (Professionnel)",
-        about_download_cv: "Télécharger CV",
-
-        // Skills Section
-        skills_tag: "Compétences & Expertise",
-        skills_title: "Technologies avec lesquelles je travaille",
-        skills_ds: "Data Science & IA",
-        skills_bi: "BI & Big Data",
-        skills_web: "Développement Web",
-        skills_erp: "ERP & CRM",
-
-        // Experience Section
-        exp_tag: "Expérience",
-        exp_title: "Parcours Professionnel",
-        exp_current: "Actuel",
-        exp_pfe_date: "Février 2026 - Août 2026",
-        exp_pfe_title: "Ingénieur IA (Stage PFE)",
-        exp_pfe_company: "Tessi Oujda",
-        exp_pfe_project: "Orchestrateur multi-agents d'automatisation de l'intégration client",
-        exp_pfe_task1: "Conception d'un orchestrateur multi-agents avec LangGraph pour automatiser les tâches répétitives du processus d'intégration client de Digital Invoice",
-        exp_pfe_task2: "Mise en place d'une approche RAG et de découpage documentaire pour analyser les DSF et fournir aux agents le contexte fonctionnel utile",
-        exp_pfe_task3: "Automatisation des livrables métier : cahiers de recette, matrices Excel de transfert et rapports de cohérence XML/JRXML",
-        exp_pfe_task4: "Développement des modules Recette, Transfer et JasperReports avec Python, FastAPI, React, TypeScript et Ollama",
-        exp_te_date: "Juillet 2025 - Septembre 2025",
-        exp_te_title: "Data Engineer & Data Scientist",
-        exp_te_company: "TE Connectivity",
-        exp_te_project: "PFA : Développement d'un système d'analyse intelligente des compétences",
-        exp_te_task1: "Mise en place de pipelines ETL automatisés pour la collecte et le nettoyage des données RH avec Python, Pandas et Airflow",
-        exp_te_task2: "Conception et construction d'un Data Warehouse avec PostgreSQL pour le stockage centralisé des données",
-        exp_te_task3: "Développement d'algorithmes de recommandation de profils avec Scikit-learn pour le matching intelligent des compétences",
-        exp_adn_date: "Juillet 2024 - Août 2024",
-        exp_adn_title: "Data Analyst & BI",
-        exp_adn_company: "Agence de Développement du Nord",
-        exp_adn_project: "Conception de tableaux de bord pour le suivi des projets institutionnels",
-        exp_adn_task1: "Direction de la migration des données et structuration de l'entrepôt de données avec Talend et Python",
-        exp_adn_task2: "Développement de tableaux de bord KPI interactifs et rapports d'aide à la décision avec Power BI et DAX",
-        exp_adn_task3: "Optimisation des requêtes SQL pour améliorer significativement les performances d'affichage",
-        exp_ensao_date: "2021 - 2026",
-        exp_ensao_title: "Diplôme d'ingénieur d'État (Bac+5)",
-        exp_ensao_company: "ENSAO - École Nationale des Sciences Appliquées d'Oujda",
-        exp_ensao_project: "IA et gouvernance des systèmes d'information",
-        exp_ensao_desc: "Cycle préparatoire intégré suivi du cycle ingénieur. Spécialisation en IA et gouvernance des systèmes d'information avec un focus sur l'automatisation intelligente, la Data Science, la BI et les systèmes ERP/CRM.",
-        exp_bac_date: "2021",
-        exp_bac_title: "Baccalauréat en Sciences Physiques",
-        exp_bac_company: "Lycée Ali Ben Berry - Taza",
-        exp_bac_project: "Mention : Très Bien",
-        // Projects Section
-        proj_tag: "Portfolio",
-        proj_title: "Projets Phares",
-        proj_description: "Une collection de mes travaux en IA, Machine Learning et Développement Full-Stack",
-        proj_filter_all: "Tous",
-        proj_filter_ai: "IA/ML",
-        proj_filter_web: "Full-Stack",
-        proj_filter_data: "Data Science",
-        proj_filter_crm: "CRM/ERP",
-        proj_view_github: "Voir Tout sur GitHub",
-        
-        // Project Cards
-        proj1_title: "Smart Supply Chain",
-        proj1_desc: "Prévision des Ventes et Optimisation des Stocks avec IA pour Odoo. Solution complète avec modèles LSTM & Prophet atteignant 87% de précision sur 90 jours, tableau de bord Plotly Dash interactif et API REST gérant +50k transactions.",
-        proj_conge_title: "Gestion de Congé",
-        proj_conge_desc: "Application complète de Gestion des Congés construite sur la plateforme CRM Salesforce. Simplifie les demandes de congés, approbations et suivi avec des workflows automatisés, objets personnalisés et tableaux de bord intuitifs pour la gestion RH.",
-        proj2_title: "Détection de Dommages Auto",
-        proj2_desc: "Solution deep learning end-to-end pour l'évaluation automatisée des dommages véhicules avec segmentation YOLOv8. Atteint 72% mAP50 avec classification multi-classes pour bosses, rayures, fissures et bris de verre.",
-        proj3_title: "Smart Skill Matrix",
-        proj3_desc: "Système complet de gestion des compétences et suivi des objectifs avec authentification multi-rôles, notifications temps réel, microservice email et tableau de bord analytique interactif.",
-        proj4_title: "Noqta - Gestion Scolaire",
-        proj4_desc: "Système complet de gestion scolaire avec 4 rôles utilisateurs (Directeur, Enseignant, Étudiant, Parent), gestion des notes, suivi des absences et système de notifications temps réel.",
-        proj5_title: "Prédicteur de Prix Immobilier",
-        proj5_desc: "Pipeline Machine Learning end-to-end avec ZenML pour la prédiction de prix. Préparation automatisée des données, entraînement, tracking avec MLflow et déploiement API.",
-        proj6_title: "Moteur de Recommandation Films",
-        proj6_desc: "Système de recommandation par filtrage collaboratif utilisant l'algorithme SVD sur le dataset MovieLens 1M. Optimisation des hyperparamètres avec Surprise et évaluation comparative.",
-        
-        // Certifications Section
-        cert_tag: "Accréditations",
-        cert_title: "Certifications & Réalisations",
-        cert_professional: "Certificat Professionnel",
-        cert_certified: "Professionnel Certifié",
-        
-        // Contact Section
-        contact_tag: "Me Contacter",
-        contact_title: "Travaillons Ensemble",
-        contact_description: "Je suis actuellement à la recherche de nouvelles opportunités. Que vous ayez une question ou simplement envie de dire bonjour, je ferai de mon mieux pour vous répondre !",
-        contact_email: "Email",
-        contact_phone: "Téléphone",
-        contact_location: "Localisation",
-        contact_your_name: "Votre Nom",
-        contact_your_email: "Votre Email",
-        contact_subject: "Sujet",
-        contact_message: "Message",
-        contact_placeholder_name: "Jean Dupont",
-        contact_placeholder_email: "jean@exemple.com",
-        contact_placeholder_subject: "Comment puis-je vous aider ?",
-        contact_placeholder_message: "Votre message...",
-        contact_send: "Envoyer le Message",
-        
-        // Footer
-        footer_desc: "Ingénieur IA orienté automatisation multi-agents, RAG, data science et gouvernance des systèmes d'information.",
-        footer_links: "Liens Rapides",
-        footer_connect: "Connexion",
-        footer_rights: "Tous droits réservés.",
-        footer_built: "Construit avec",
-        footer_and: "et beaucoup de",
-        
-        // Scroll
-        scroll: "Défiler"
+        nav_resume: "CV",
+        a11y_primary_nav: "Navigation principale",
+        a11y_mobile_nav: "Navigation mobile",
+        a11y_language_switch: "Choisir la langue du site",
+        a11y_core_areas: "Domaines principaux",
+        a11y_hero_visual: "Des entrées réelles vers des produits IA utiles",
+        a11y_tessi_workflow: "Workflow d'automatisation documentaire TESSI",
+        a11y_project_filters: "Filtrer les projets",
+        a11y_project_summary: "Résumé du projet",
+        availability: "Ouvert aux opportunités en ingénierie IA",
+        hero_eyebrow: "Ingénierie IA appliquée · RAG · vision par ordinateur",
+        hero_title: "Je construis des systèmes IA que l’on peut <em>inspecter, utiliser et comprendre.</em>",
+        hero_lede: "Ingénieur IA avec une expérience en automatisation documentaire confidentielle, recommandation et vision par ordinateur, du pipeline de données à l’interface.",
+        hero_projects: "Découvrir les projets",
+        hero_cv: "Ouvrir mon CV",
+        focus_agents: "IA générative & agents",
+        focus_vision: "Vision & recommandation",
+        focus_data: "Produits data & MLOps",
+        hero_location: "Casablanca, Maroc",
+        map_title: "Comment je crée de la valeur",
+        map_documents: "Documents",
+        map_images: "Images",
+        map_events: "Événements utilisateur & métier",
+        map_engine_label: "Couche d’intelligence",
+        map_engine: "Modèles + recherche + règles",
+        map_engine_note: "Testée, explicable et reliée au produit",
+        map_decisions: "Décisions",
+        map_automation: "Automatisation",
+        map_experience: "Expérience utile",
+        proof_experience: "expériences professionnelles",
+        proof_projects: "projets publics",
+        proof_credentials: "certifications professionnelles",
+        proof_languages: "langues du site",
+        spotlight_kicker: "EXPÉRIENCE IA PROFESSIONNELLE",
+        spotlight_title: "Un système RAG confidentiel conçu pour <em>un vrai travail d’intégration.</em>",
+        spotlight_intro: "Chez TESSI, j’ai conçu une application locale multi-agent qui analyse des documents métier et techniques, aide à préparer les livrables d’intégration et conserve la validation humaine dans le workflow.",
+        spotlight_note: "Ce résumé décrit uniquement l’architecture et mon rôle. Il ne contient ni données client ni résultats confidentiels.",
+        spotlight_link: "Voir l’expérience professionnelle",
+        spotlight_step_one: "Intégrer les documents",
+        spotlight_step_one_detail: "Les fichiers métier et techniques entrent dans un workflow local contrôlé.",
+        spotlight_step_two: "Retrouver le contexte",
+        spotlight_step_two_detail: "Extraction, chunking et retrieval ancrent chaque tâche spécialisée.",
+        spotlight_step_three: "Assister et vérifier",
+        spotlight_step_three_detail: "Les agents préparent les sorties; validation, logs et suivi rendent le travail traçable.",
+        cap_kicker: "CE QUE JE FAIS",
+        cap_title: "Je construis le chemin de <em>l’idée au système utile.</em>",
+        cap_intro: "Je combine IA appliquée, ingénierie data, développement produit et livraison fiable pour construire des systèmes complets.",
+        cap_ai_title: "IA appliquée",
+        cap_ai_desc: "Recommandation, retrieval, agents et vision conçus autour d’une vraie décision utilisateur.",
+        cap_data_title: "Produits data",
+        cap_data_desc: "Des pipelines qui préservent qualité, historique et contexte avant le modèle ou le dashboard.",
+        cap_product_title: "Ingénierie produit",
+        cap_product_desc: "API, mobile et web qui transforment une capacité technique en workflow clair.",
+        cap_reliability_title: "Livraison fiable",
+        cap_reliability_desc: "Tests, audit, confidentialité et contrôles déterministes pour des workflows de production fiables.",
+        work_kicker: "PROJETS SÉLECTIONNÉS",
+        work_title: "Projets sélectionnés, <em>avec les preuves en premier.</em>",
+        work_intro: "Trois études de cas IA ouvrent la sélection. Chaque projet présente son workflow, ses détails d’implémentation et son dépôt public.",
+        work_hint: "Ouvrir l’étude de cas",
+        filter_all: "Tous",
+        filter_ai: "IA & ML",
+        filter_data: "Data",
+        filter_product: "Produit",
+        project_count_label: "projets",
+        experience_kicker: "EXPÉRIENCE",
+        experience_title: "Une IA façonnée par <em>les opérations réelles.</em>",
+        experience_intro: "Trois environnements m’ont appris à relier le travail technique aux documents, aux équipes, au reporting et aux contraintes métier.",
+        experience_cv: "Lire le CV complet",
+        role_tessi: "Ingénieur IA · Stage de fin d’études",
+        role_tessi_desc: "Construction d’un système local confidentiel multi-agent et RAG qui analyse les documents client et assiste les livrables d’intégration, la validation et le suivi.",
+        role_te: "Data Engineer & Data Scientist",
+        role_te_desc: "Création de pipelines RH, d’un entrepôt PostgreSQL et de workflows de matching pour rendre visibles les écarts de compétences et priorités de développement.",
+        role_adn: "Data Analyst & BI",
+        role_adn_desc: "Structuration des données de projets institutionnels et création de rapports Power BI pour suivre avancement, budgets et indicateurs décisionnels.",
+        education_title: "Diplôme d’Ingénieur d’État · IA & Systèmes d’Information",
+        education_desc: "Formation d’ingénieur en cinq ans combinant IA, data science, BI, systèmes d’entreprise et gouvernance des SI.",
+        credentials_kicker: "CERTIFICATIONS",
+        credentials_title: "Certifications en <em>IA, data et cloud.</em>",
+        credentials_intro: "Des certifications vérifiables qui soutiennent les domaines visibles dans mes projets : data, IA générative, recherche vectorielle, cloud et systèmes métier.",
+        google_credentials: "Data & business intelligence",
+        oracle_credentials: "IA cloud & ingénierie",
+        more_providers: "Autres organismes",
+        business_credentials: "Systèmes métier & livraison",
+        contact_kicker: "ÉCHANGEONS",
+        contact_title: "Vous cherchez un ingénieur capable de relier <em>IA, data et produit ?</em>",
+        contact_intro: "Je suis ouvert aux rôles en ingénierie IA, machine learning appliqué et produits data au Maroc ou à distance.",
+        contact_email: "M’écrire",
+        contact_cv: "CV",
+        form_kicker: "FORMULAIRE DE CONTACT",
+        form_title: "Envoyer un message",
+        form_note: "Parlez-moi d’un poste, d’un projet ou d’une question.",
+        form_name: "Votre nom",
+        form_name_placeholder: "Votre nom",
+        form_email: "Votre e-mail",
+        form_email_placeholder: "vous@exemple.com",
+        form_subject: "Objet",
+        form_subject_placeholder: "Poste, collaboration ou projet",
+        form_message: "Message",
+        form_message_placeholder: "Écrivez votre message ici...",
+        form_submit: "Envoyer le message",
+        form_sending: "Envoi du message...",
+        form_success: "Message envoyé. Merci — je vous répondrai bientôt.",
+        form_error: "Le message n’a pas pu être envoyé. Contactez-moi directement par e-mail.",
+        theme_dark: "Passer au mode sombre",
+        theme_light: "Passer au mode clair",
+        footer_note: "IA appliquée · Systèmes data · Ingénierie produit",
+        back_top: "Retour en haut",
+        dialog_back: "Retour aux projets",
+        dialog_repository: "Ouvrir le dépôt",
+        dialog_share: "Copier le lien du projet",
+        dialog_share_copied: "Lien du projet copié",
+        dialog_share_prompt: "Copier ce lien du projet",
+        dialog_challenge: "Le défi",
+        dialog_solution: "Ce que j’ai construit",
+        dialog_value: "Résultat",
+        dialog_flow_kicker: "COMMENT LE PROJET FONCTIONNE",
+        dialog_flow_title: "De l’entrée au résultat utile",
+        dialog_flow_note: "Suivre le flux de l’entrée au résultat",
+        dialog_proof_kicker: "ÉLÉMENTS DU PROJET",
+        dialog_proof_title: "Points clés de l’implémentation",
+        dialog_contribution: "Ma contribution",
+        dialog_highlights: "Détails importants",
+        dialog_stack: "Outils utilisés",
+        card_open: "Voir l’histoire du projet",
+        card_flow: "Fonctionnement",
+        source_collaborative: "Dépôt collaboratif"
     },
-    
     es: {
-        // Navigation
-        nav_home: "Inicio",
-        nav_about: "Sobre Mí",
-        nav_skills: "Habilidades",
+        brand_role: "Ingeniero de IA y Sistemas de Información",
+        nav_work: "Proyectos",
         nav_experience: "Experiencia",
-        nav_projects: "Proyectos",
-        nav_certifications: "Certificaciones",
+        nav_credentials: "Certificaciones",
         nav_contact: "Contacto",
-        nav_cta: "Hablemos",
-        
-        // Hero Section
-        hero_badge: "Disponible para oportunidades",
-        hero_greeting: "Hola, soy",
-        hero_build: "Construyo",
-        hero_description: `Ingeniero de IA formado en <strong>ENSAO</strong>, especializado en <strong>IA</strong>,
-            <strong>gobernanza de sistemas de información</strong> e <strong>inteligencia de negocio</strong>.
-            Construyo automatizaciones multiagente, workflows RAG y sistemas basados en datos que convierten
-            procesos empresariales complejos en soluciones digitales fiables.`,
-        hero_projects: "Proyectos",
-        hero_certifications: "Certificaciones",
-        hero_experience: "Año de experiencia",
-        hero_view_work: "Ver Mi Trabajo",
-        hero_get_in_touch: "Contáctame",
-
-        // Typed words
-        typed_words: ["Automatización Multiagente", "Workflows RAG", "Soluciones IA", "Plataformas de Datos", "Dashboards BI"],
-
-        // About Section
-        about_tag: "Sobre Mí",
-        about_title: "Apasionado por convertir datos en impacto",
-        about_years: "Años de estudios",
-        about_intro: `Soy <strong>ingeniero de IA</strong>, titulado con un <strong>Diploma Estatal de Ingeniería (Bac+5)</strong> por
-            <strong>ENSAO</strong> (Escuela Nacional de Ciencias Aplicadas de Oujda), con especialización en
-            <strong>IA y gobernanza de sistemas de información</strong>.`,
-        about_p1: `Mi trayectoria combina una visión de gobernanza de sistemas de información con experiencia práctica en
-            <strong>automatización multiagente</strong>, <strong>RAG</strong>, <strong>ciencia de datos</strong> e <strong>inteligencia de negocio</strong>.
-            Transformo necesidades empresariales complejas en soluciones digitales útiles y mantenibles.`,
-        about_p2: `Desde automatizar entregables de integración de clientes hasta construir modelos predictivos y dashboards BI,
-            me interesan los proyectos donde el rigor técnico genera un valor operativo claro. Mi objetivo es entregar sistemas fiables,
-            claros para los equipos y útiles para los clientes.`,
-        about_location: "Casablanca, Marruecos",
-        about_languages: "Árabe (Nativo), Francés (Avanzado), Inglés (Profesional)",
-        about_download_cv: "Descargar CV",
-
-        // Skills Section
-        skills_tag: "Habilidades & Expertise",
-        skills_title: "Tecnologías con las que trabajo",
-        skills_ds: "Ciencia de Datos & IA",
-        skills_bi: "BI & Big Data",
-        skills_web: "Desarrollo Web",
-        skills_erp: "ERP & CRM",
-
-        // Experience Section
-        exp_tag: "Experiencia",
-        exp_title: "Trayectoria Profesional",
-        exp_current: "Actual",
-        exp_pfe_date: "Febrero 2026 - Agosto 2026",
-        exp_pfe_title: "Ingeniero de IA (Prácticas de fin de carrera)",
-        exp_pfe_company: "Tessi Oujda",
-        exp_pfe_project: "Orquestador multiagente para automatizar la integración de clientes",
-        exp_pfe_task1: "Diseño de un orquestador multiagente con LangGraph para automatizar tareas repetitivas del proceso de integración de clientes de Digital Invoice",
-        exp_pfe_task2: "Implementación de un enfoque RAG y segmentación documental para analizar los DSF y aportar a los agentes el contexto funcional útil",
-        exp_pfe_task3: "Automatización de entregables profesionales: cuadernos de prueba, matrices Excel de transferencia e informes de coherencia XML/JRXML",
-        exp_pfe_task4: "Desarrollo de módulos Recette, Transfer y JasperReports con Python, FastAPI, React, TypeScript y Ollama",
-        exp_te_date: "Julio 2025 - Septiembre 2025",
-        exp_te_title: "Data Engineer & Data Scientist",
-        exp_te_company: "TE Connectivity",
-        exp_te_project: "PFA: Desarrollo de un sistema inteligente de análisis de competencias",
-        exp_te_task1: "Implementación de pipelines ETL automatizados para la recopilación y limpieza de datos de RR. HH. con Python, Pandas y Airflow",
-        exp_te_task2: "Diseño y construcción de un Data Warehouse con PostgreSQL para el almacenamiento centralizado de datos",
-        exp_te_task3: "Desarrollo de algoritmos de recomendación de perfiles con Scikit-learn para el matching inteligente de competencias",
-        exp_adn_date: "Julio 2024 - Agosto 2024",
-        exp_adn_title: "Data Analyst & BI",
-        exp_adn_company: "Agencia de Desarrollo del Norte",
-        exp_adn_project: "Diseño de dashboards para el seguimiento de proyectos institucionales",
-        exp_adn_task1: "Liderazgo de la migración de datos y estructuración del data warehouse con Talend y Python",
-        exp_adn_task2: "Desarrollo de dashboards KPI interactivos e informes de apoyo a la toma de decisiones con Power BI y DAX",
-        exp_adn_task3: "Optimización de consultas SQL para mejorar significativamente el rendimiento de visualización",
-        exp_ensao_date: "2021 - 2026",
-        exp_ensao_title: "Diploma Estatal de Ingeniería (Bac+5)",
-        exp_ensao_company: "ENSAO - Escuela Nacional de Ciencias Aplicadas de Oujda",
-        exp_ensao_project: "IA y gobernanza de sistemas de información",
-        exp_ensao_desc: "Ciclo preparatorio integrado seguido del ciclo de ingeniería. Especialización en IA y gobernanza de sistemas de información con foco en automatización inteligente, ciencia de datos, BI y sistemas ERP/CRM.",
-        exp_bac_date: "2021",
-        exp_bac_title: "Bachillerato en Ciencias Físicas",
-        exp_bac_company: "Liceo Ali Ben Berry - Taza",
-        exp_bac_project: "Mención: Muy Bien (Máximos Honores)",
-        // Projects Section
-        proj_tag: "Portfolio",
-        proj_title: "Proyectos Destacados",
-        proj_description: "Una colección de mi trabajo en IA, Machine Learning y Desarrollo Full-Stack",
-        proj_filter_all: "Todos",
-        proj_filter_ai: "IA/ML",
-        proj_filter_web: "Full-Stack",
-        proj_filter_data: "Ciencia de Datos",
-        proj_filter_crm: "CRM/ERP",
-        proj_view_github: "Ver Todo en GitHub",
-        
-        // Project Cards
-        proj1_title: "Smart Supply Chain",
-        proj1_desc: "Pronóstico de Ventas y Optimización de Stock con IA para Odoo. Solución completa con modelos LSTM y Prophet alcanzando 87% de precisión a 90 días, dashboard Plotly Dash interactivo y API REST manejando +50k transacciones.",
-        proj_conge_title: "Gestión de Permisos",
-        proj_conge_desc: "Aplicación integral de Gestión de Permisos construida en la plataforma CRM Salesforce. Simplifica las solicitudes de permisos, aprobaciones y seguimiento con workflows automatizados, objetos personalizados y dashboards intuitivos para la gestión de RRHH.",
-        proj2_title: "Detección de Daños en Autos",
-        proj2_desc: "Solución deep learning end-to-end para evaluación automatizada de daños vehiculares con segmentación YOLOv8. Alcanza 72% mAP50 con clasificación multi-clase para abolladuras, rayones, grietas y vidrios rotos.",
-        proj3_title: "Smart Skill Matrix",
-        proj3_desc: "Sistema integral de gestión de competencias y seguimiento de objetivos con autenticación multi-rol, notificaciones en tiempo real, microservicio de email y dashboard analítico interactivo.",
-        proj4_title: "Noqta - Gestión Escolar",
-        proj4_desc: "Sistema completo de gestión escolar con 4 roles de usuario (Director, Profesor, Estudiante, Padre), gestión de calificaciones, seguimiento de asistencia y sistema de notificaciones en tiempo real.",
-        proj5_title: "Predictor de Precios Inmobiliarios",
-        proj5_desc: "Pipeline Machine Learning end-to-end con ZenML para predicción de precios. Preparación automatizada de datos, entrenamiento, tracking con MLflow y despliegue API.",
-        proj6_title: "Motor de Recomendación de Películas",
-        proj6_desc: "Sistema de recomendación por filtrado colaborativo usando algoritmo SVD en el dataset MovieLens 1M. Optimización de hiperparámetros con Surprise y evaluación comparativa de modelos.",
-        
-        // Certifications Section
-        cert_tag: "Credenciales",
-        cert_title: "Certificaciones & Logros",
-        cert_professional: "Certificado Profesional",
-        cert_certified: "Profesional Certificado",
-        
-        // Contact Section
-        contact_tag: "Contáctame",
-        contact_title: "Trabajemos Juntos",
-        contact_description: "Actualmente busco nuevas oportunidades. Ya sea que tengas una pregunta o solo quieras saludar, ¡haré lo posible por responderte!",
-        contact_email: "Email",
-        contact_phone: "Teléfono",
-        contact_location: "Ubicación",
-        contact_your_name: "Tu Nombre",
-        contact_your_email: "Tu Email",
-        contact_subject: "Asunto",
-        contact_message: "Mensaje",
-        contact_placeholder_name: "Juan Pérez",
-        contact_placeholder_email: "juan@ejemplo.com",
-        contact_placeholder_subject: "¿Cómo puedo ayudarte?",
-        contact_placeholder_message: "Tu mensaje...",
-        contact_send: "Enviar Mensaje",
-        
-        // Footer
-        footer_desc: "Ingeniero de IA orientado a automatización multiagente, RAG, ciencia de datos y gobernanza de sistemas de información.",
-        footer_links: "Enlaces Rápidos",
-        footer_connect: "Conectar",
-        footer_rights: "Todos los derechos reservados.",
-        footer_built: "Construido con",
-        footer_and: "y mucho",
-        
-        // Scroll
-        scroll: "Desplazar"
+        nav_resume: "CV",
+        a11y_primary_nav: "Navegación principal",
+        a11y_mobile_nav: "Navegación móvil",
+        a11y_language_switch: "Elegir idioma del sitio",
+        a11y_core_areas: "Áreas principales",
+        a11y_hero_visual: "De entradas reales a productos de IA útiles",
+        a11y_tessi_workflow: "Flujo de automatización documental de TESSI",
+        a11y_project_filters: "Filtrar proyectos",
+        a11y_project_summary: "Resumen del proyecto",
+        availability: "Abierto a oportunidades de ingeniería de IA",
+        hero_eyebrow: "Ingeniería de IA aplicada · RAG · visión por computador",
+        hero_title: "Construyo sistemas de IA que se pueden <em>inspeccionar, usar y entender.</em>",
+        hero_lede: "Ingeniero de IA con experiencia en automatización documental confidencial, recomendación y visión por computador, desde el pipeline de datos hasta la interfaz.",
+        hero_projects: "Explorar proyectos",
+        hero_cv: "Abrir mi CV",
+        focus_agents: "IA generativa y agentes",
+        focus_vision: "Visión y recomendación",
+        focus_data: "Productos de datos y MLOps",
+        hero_location: "Casablanca, Marruecos",
+        map_title: "Cómo creo valor",
+        map_documents: "Documentos",
+        map_images: "Imágenes",
+        map_events: "Eventos de usuario y negocio",
+        map_engine_label: "Capa de inteligencia",
+        map_engine: "Modelos + búsqueda + reglas",
+        map_engine_note: "Probada, explicable y conectada al producto",
+        map_decisions: "Decisiones",
+        map_automation: "Automatización",
+        map_experience: "Experiencia útil",
+        proof_experience: "experiencias profesionales",
+        proof_projects: "proyectos públicos",
+        proof_credentials: "credenciales profesionales",
+        proof_languages: "idiomas del sitio",
+        spotlight_kicker: "EXPERIENCIA PROFESIONAL EN IA",
+        spotlight_title: "Un sistema RAG confidencial para <em>trabajo real de integración.</em>",
+        spotlight_intro: "En TESSI, diseñé una aplicación local multiagente que analiza documentos de negocio y técnicos, ayuda a preparar entregables de integración y mantiene la validación humana en el flujo.",
+        spotlight_note: "Este resumen describe solo la arquitectura y mi contribución. No incluye datos de clientes ni resultados confidenciales.",
+        spotlight_link: "Ver experiencia profesional",
+        spotlight_step_one: "Incorporar documentos",
+        spotlight_step_one_detail: "Los archivos de negocio y técnicos entran en un flujo local controlado.",
+        spotlight_step_two: "Recuperar contexto",
+        spotlight_step_two_detail: "La extracción, el chunking y la recuperación fundamentan cada tarea especializada.",
+        spotlight_step_three: "Asistir y revisar",
+        spotlight_step_three_detail: "Los agentes preparan salidas; validación, registros y monitoreo mantienen el trabajo trazable.",
+        cap_kicker: "LO QUE HAGO",
+        cap_title: "Construyo el camino de <em>la idea al sistema útil.</em>",
+        cap_intro: "Combino IA aplicada, ingeniería de datos, desarrollo de producto y entrega fiable para construir sistemas completos.",
+        cap_ai_title: "IA aplicada",
+        cap_ai_desc: "Recomendación, retrieval, agentes y visión diseñados alrededor de una decisión real.",
+        cap_data_title: "Productos de datos",
+        cap_data_desc: "Pipelines que preservan calidad, historia y contexto antes del modelo o dashboard.",
+        cap_product_title: "Ingeniería de producto",
+        cap_product_desc: "API, móvil y web que convierten capacidad técnica en un flujo claro.",
+        cap_reliability_title: "Entrega fiable",
+        cap_reliability_desc: "Pruebas, auditoría, privacidad y controles deterministas para flujos de producción fiables.",
+        work_kicker: "TRABAJO SELECCIONADO",
+        work_title: "Proyectos seleccionados, <em>con la evidencia primero.</em>",
+        work_intro: "Tres estudios de caso de IA abren la colección. Cada proyecto presenta su flujo, detalles de implementación y repositorio público.",
+        work_hint: "Abrir el caso de estudio",
+        filter_all: "Todos",
+        filter_ai: "IA y ML",
+        filter_data: "Datos",
+        filter_product: "Producto",
+        project_count_label: "proyectos",
+        experience_kicker: "EXPERIENCIA",
+        experience_title: "IA formada por <em>operaciones reales.</em>",
+        experience_intro: "Tres entornos me enseñaron a conectar el trabajo técnico con documentos, personas, reporting y restricciones de negocio.",
+        experience_cv: "Leer el CV completo",
+        role_tessi: "Ingeniero de IA · Prácticas de fin de carrera",
+        role_tessi_desc: "Construcción de un sistema local confidencial multiagente y RAG que analiza documentos de clientes y apoya entregables de integración, validación y seguimiento.",
+        role_te: "Data Engineer & Data Scientist",
+        role_te_desc: "Creación de pipelines de RR. HH., un warehouse PostgreSQL y flujos de matching para mostrar brechas de habilidades y prioridades de desarrollo.",
+        role_adn: "Data Analyst & BI",
+        role_adn_desc: "Estructuración de datos de proyectos institucionales y creación de informes Power BI para seguir avances, presupuestos e indicadores.",
+        education_title: "Ingeniería de Estado · IA y Sistemas de Información",
+        education_desc: "Programa de ingeniería de cinco años que combina IA, data science, BI, sistemas empresariales y gobernanza.",
+        credentials_kicker: "CERTIFICACIONES",
+        credentials_title: "Credenciales en <em>IA, datos y cloud.</em>",
+        credentials_intro: "Credenciales verificables que respaldan las áreas mostradas en mis proyectos: datos, IA generativa, búsqueda vectorial, cloud y sistemas de negocio.",
+        google_credentials: "Datos y business intelligence",
+        oracle_credentials: "IA cloud e ingeniería",
+        more_providers: "Otros proveedores",
+        business_credentials: "Sistemas de negocio y entrega",
+        contact_kicker: "HABLEMOS",
+        contact_title: "¿Buscas un ingeniero capaz de conectar <em>IA, datos y producto?</em>",
+        contact_intro: "Estoy abierto a roles de ingeniería de IA, machine learning aplicado y productos de datos en Marruecos o remoto.",
+        contact_email: "Escríbeme",
+        contact_cv: "CV",
+        form_kicker: "FORMULARIO DE CONTACTO",
+        form_title: "Enviar un mensaje",
+        form_note: "Cuéntame sobre un puesto, proyecto o pregunta.",
+        form_name: "Tu nombre",
+        form_name_placeholder: "Tu nombre",
+        form_email: "Tu email",
+        form_email_placeholder: "tu@ejemplo.com",
+        form_subject: "Asunto",
+        form_subject_placeholder: "Puesto, colaboración o proyecto",
+        form_message: "Mensaje",
+        form_message_placeholder: "Escribe tu mensaje aquí...",
+        form_submit: "Enviar mensaje",
+        form_sending: "Enviando el mensaje...",
+        form_success: "Mensaje enviado. Gracias — responderé pronto.",
+        form_error: "No se pudo enviar el mensaje. Escríbeme directamente por email.",
+        theme_dark: "Cambiar al modo oscuro",
+        theme_light: "Cambiar al modo claro",
+        footer_note: "IA aplicada · Sistemas de datos · Ingeniería de producto",
+        back_top: "Volver arriba",
+        dialog_back: "Volver a proyectos",
+        dialog_repository: "Abrir repositorio",
+        dialog_share: "Copiar enlace del proyecto",
+        dialog_share_copied: "Enlace del proyecto copiado",
+        dialog_share_prompt: "Copia este enlace del proyecto",
+        dialog_challenge: "El reto",
+        dialog_solution: "Lo que construí",
+        dialog_value: "Resultado",
+        dialog_flow_kicker: "CÓMO FUNCIONA EL PROYECTO",
+        dialog_flow_title: "De la entrada al resultado útil",
+        dialog_flow_note: "Sigue el flujo desde la entrada hasta el resultado",
+        dialog_proof_kicker: "EVIDENCIA DEL PROYECTO",
+        dialog_proof_title: "Puntos clave de la implementación",
+        dialog_contribution: "Mi contribución",
+        dialog_highlights: "Detalles importantes",
+        dialog_stack: "Herramientas utilizadas",
+        card_open: "Ver la historia del proyecto",
+        card_flow: "Cómo funciona",
+        source_collaborative: "Repositorio colaborativo"
     }
 };
-
-// Current language
-let currentLang = localStorage.getItem('portfolio-lang') || 'en';
-
-// Initialize translations
-function initTranslations() {
-    // Set up language buttons
-    const langBtns = document.querySelectorAll('.lang-btn');
-    
-    langBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const lang = btn.getAttribute('data-lang');
-            setLanguage(lang);
-            
-            // Update active button
-            langBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-        });
-    });
-    
-    // Load saved language
-    setLanguage(currentLang);
-    
-    // Update active button
-    const activeBtn = document.querySelector(`.lang-btn[data-lang="${currentLang}"]`);
-    if (activeBtn) {
-        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-        activeBtn.classList.add('active');
-    }
-}
-
-// Set language
-function setLanguage(lang) {
-    currentLang = lang;
-    localStorage.setItem('portfolio-lang', lang);
-    
-    const t = translations[lang];
-    
-    // Update HTML lang attribute
-    document.documentElement.lang = lang;
-    
-    // Navigation
-    updateText('.nav-link[href="#home"]', t.nav_home);
-    updateText('.nav-link[href="#about"]', t.nav_about);
-    updateText('.nav-link[href="#skills"]', t.nav_skills);
-    updateText('.nav-link[href="#experience"]', t.nav_experience);
-    updateText('.nav-link[href="#projects"]', t.nav_projects);
-    updateText('.nav-link[href="#certifications"]', t.nav_certifications);
-    updateText('.nav-link[href="#contact"]', t.nav_contact);
-    updateText('.nav-cta', t.nav_cta);
-    
-    // Mobile Navigation
-    updateText('.mobile-nav-link[href="#home"]', t.nav_home);
-    updateText('.mobile-nav-link[href="#about"]', t.nav_about);
-    updateText('.mobile-nav-link[href="#skills"]', t.nav_skills);
-    updateText('.mobile-nav-link[href="#experience"]', t.nav_experience);
-    updateText('.mobile-nav-link[href="#projects"]', t.nav_projects);
-    updateText('.mobile-nav-link[href="#certifications"]', t.nav_certifications);
-    updateText('.mobile-nav-link[href="#contact"]', t.nav_contact);
-    
-    // Hero Section
-    updateText('.hero-badge span:last-child', t.hero_badge);
-    updateText('.hero-title .greeting', t.hero_greeting);
-    updateText('.hero-title .static-text', t.hero_build);
-    updateHTML('.hero-description', t.hero_description);
-    updateText('.hero-stats .stat:nth-child(1) .stat-label', t.hero_projects);
-    updateText('.hero-stats .stat:nth-child(2) .stat-label', t.hero_certifications);
-    updateText('.hero-stats .stat:nth-child(3) .stat-label', t.hero_experience);
-    updateText('.hero-cta .btn-primary span', t.hero_view_work);
-    updateText('.hero-cta .btn-secondary span', t.hero_get_in_touch);
-    
-    // Update typed words
-    window.typedWords = t.typed_words;
-    
-    // Scroll indicator
-    updateText('.scroll-indicator span', t.scroll);
-    
-    // About Section
-    updateText('#about .section-tag', t.about_tag);
-    updateText('#about .section-title', t.about_title);
-    updateText('.exp-text', t.about_years);
-    updateHTML('.about-intro', t.about_intro);
-    updateHTML('.about-text p:nth-child(2)', t.about_p1);
-    updateHTML('.about-text p:nth-child(3)', t.about_p2);
-    updateText('.about-info .info-item:nth-child(1) span', t.about_location);
-    updateText('.about-info .info-item:nth-child(4) span', t.about_languages);
-    updateText('.cv-toggle span', t.about_download_cv);
-    
-    // Skills Section
-    updateText('#skills .section-tag', t.skills_tag);
-    updateText('#skills .section-title', t.skills_title);
-    updateText('.skill-category:nth-child(1) .category-header h3', t.skills_ds);
-    updateText('.skill-category:nth-child(2) .category-header h3', t.skills_bi);
-    updateText('.skill-category:nth-child(3) .category-header h3', t.skills_web);
-    updateText('.skill-category:nth-child(4) .category-header h3', t.skills_erp);
-    
-    // Experience Section
-    updateText('#experience .section-tag', t.exp_tag);
-    updateText('#experience .section-title', t.exp_title);
-    updateText('.timeline-badge', t.exp_current);
-    
-    // Timeline items
-    const timelineItems = document.querySelectorAll('.timeline-item');
-    if (timelineItems.length >= 5) {
-        // Tessi PFE
-        updateTextAfterIcon('.timeline-item:nth-child(1) .timeline-date', t.exp_pfe_date);
-        updateText('.timeline-item:nth-child(1) .timeline-title', t.exp_pfe_title);
-        updateTextAfterIcon('.timeline-item:nth-child(1) .timeline-company', t.exp_pfe_company);
-        updateText('.timeline-item:nth-child(1) .timeline-project', t.exp_pfe_project);
-        updateTaskText('.timeline-item:nth-child(1) .timeline-tasks li:nth-child(1)', t.exp_pfe_task1);
-        updateTaskText('.timeline-item:nth-child(1) .timeline-tasks li:nth-child(2)', t.exp_pfe_task2);
-        updateTaskText('.timeline-item:nth-child(1) .timeline-tasks li:nth-child(3)', t.exp_pfe_task3);
-        updateTaskText('.timeline-item:nth-child(1) .timeline-tasks li:nth-child(4)', t.exp_pfe_task4);
-
-        // TE Connectivity
-        updateTextAfterIcon('.timeline-item:nth-child(2) .timeline-date', t.exp_te_date);
-        updateText('.timeline-item:nth-child(2) .timeline-title', t.exp_te_title);
-        updateTextAfterIcon('.timeline-item:nth-child(2) .timeline-company', t.exp_te_company);
-        updateText('.timeline-item:nth-child(2) .timeline-project', t.exp_te_project);
-        updateTaskText('.timeline-item:nth-child(2) .timeline-tasks li:nth-child(1)', t.exp_te_task1);
-        updateTaskText('.timeline-item:nth-child(2) .timeline-tasks li:nth-child(2)', t.exp_te_task2);
-        updateTaskText('.timeline-item:nth-child(2) .timeline-tasks li:nth-child(3)', t.exp_te_task3);
-        
-        // ADN
-        updateTextAfterIcon('.timeline-item:nth-child(3) .timeline-date', t.exp_adn_date);
-        updateText('.timeline-item:nth-child(3) .timeline-title', t.exp_adn_title);
-        updateTextAfterIcon('.timeline-item:nth-child(3) .timeline-company', t.exp_adn_company);
-        updateText('.timeline-item:nth-child(3) .timeline-project', t.exp_adn_project);
-        updateTaskText('.timeline-item:nth-child(3) .timeline-tasks li:nth-child(1)', t.exp_adn_task1);
-        updateTaskText('.timeline-item:nth-child(3) .timeline-tasks li:nth-child(2)', t.exp_adn_task2);
-        updateTaskText('.timeline-item:nth-child(3) .timeline-tasks li:nth-child(3)', t.exp_adn_task3);
-        
-        // ENSAO
-        updateTextAfterIcon('.timeline-item:nth-child(4) .timeline-date', t.exp_ensao_date);
-        updateText('.timeline-item:nth-child(4) .timeline-title', t.exp_ensao_title);
-        updateTextAfterIcon('.timeline-item:nth-child(4) .timeline-company', t.exp_ensao_company);
-        updateText('.timeline-item:nth-child(4) .timeline-project', t.exp_ensao_project);
-        updateText('.timeline-item:nth-child(4) .timeline-description', t.exp_ensao_desc);
-        
-        // Bac
-        updateTextAfterIcon('.timeline-item:nth-child(5) .timeline-date', t.exp_bac_date);
-        updateText('.timeline-item:nth-child(5) .timeline-title', t.exp_bac_title);
-        updateTextAfterIcon('.timeline-item:nth-child(5) .timeline-company', t.exp_bac_company);
-        updateText('.timeline-item:nth-child(5) .timeline-project', t.exp_bac_project);
-    }
-    
-    // Projects Section
-    updateText('#projects .section-tag', t.proj_tag);
-    updateText('#projects .section-title', t.proj_title);
-    updateText('#projects .section-description', t.proj_description);
-    
-    // Filter buttons
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    if (filterBtns.length >= 5) {
-        filterBtns[0].textContent = t.proj_filter_all;
-        filterBtns[1].textContent = t.proj_filter_ai;
-        filterBtns[2].textContent = t.proj_filter_web;
-        filterBtns[3].textContent = t.proj_filter_data;
-        filterBtns[4].textContent = t.proj_filter_crm;
-    }
-    
-    // Project cards
-    const projCards = document.querySelectorAll('.project-card');
-    const projTitles = [t.proj1_title, t.proj_conge_title, t.proj2_title, t.proj3_title, t.proj4_title, t.proj5_title, t.proj6_title];
-    const projDescs = [t.proj1_desc, t.proj_conge_desc, t.proj2_desc, t.proj3_desc, t.proj4_desc, t.proj5_desc, t.proj6_desc];
-    
-    projCards.forEach((card, i) => {
-        if (projTitles[i]) {
-            const title = card.querySelector('.project-title');
-            const desc = card.querySelector('.project-description');
-            if (title) title.textContent = projTitles[i];
-            if (desc) desc.textContent = projDescs[i];
-        }
-    });
-    
-    updateText('.projects-cta .btn span', t.proj_view_github);
-    
-    // Certifications Section
-    updateText('#certifications .section-tag', t.cert_tag);
-    updateText('#certifications .section-title', t.cert_title);
-    
-    // Contact Section
-    updateText('#contact .section-tag', t.contact_tag);
-    updateText('#contact .section-title', t.contact_title);
-    updateText('#contact .section-description', t.contact_description);
-    updateText('.info-card:nth-child(1) .info-details h3', t.contact_email);
-    updateText('.info-card:nth-child(2) .info-details h3', t.contact_phone);
-    updateText('.info-card:nth-child(3) .info-details h3', t.contact_location);
-    
-    // Form labels
-    updateText('label[for="name"]', t.contact_your_name);
-    updateText('label[for="email"]', t.contact_your_email);
-    updateText('label[for="subject"]', t.contact_subject);
-    updateText('label[for="message"]', t.contact_message);
-    
-    // Form placeholders
-    updatePlaceholder('#name', t.contact_placeholder_name);
-    updatePlaceholder('#email', t.contact_placeholder_email);
-    updatePlaceholder('#subject', t.contact_placeholder_subject);
-    updatePlaceholder('#message', t.contact_placeholder_message);
-    
-    updateText('.contact-form .btn span', t.contact_send);
-    
-    // Footer
-    updateText('.footer-brand p', t.footer_desc);
-    updateText('.footer-links h4', t.footer_links);
-    updateText('.footer-social h4', t.footer_connect);
-}
-
-// Helper functions
-function updateText(selector, text) {
-    const el = document.querySelector(selector);
-    if (el) el.textContent = text;
-}
-
-function updateHTML(selector, html) {
-    const el = document.querySelector(selector);
-    if (el) el.innerHTML = html;
-}
-
-function updatePlaceholder(selector, text) {
-    const el = document.querySelector(selector);
-    if (el) el.placeholder = text;
-}
-
-function updateTextAfterIcon(selector, text) {
-    const el = document.querySelector(selector);
-    if (el) {
-        const icon = el.querySelector('i');
-        if (icon) {
-            el.innerHTML = '';
-            el.appendChild(icon);
-            el.appendChild(document.createTextNode(' ' + text));
-        }
-    }
-}
-
-function updateTaskText(selector, text) {
-    const el = document.querySelector(selector);
-    if (el) {
-        const icon = el.querySelector('i');
-        if (icon) {
-            el.innerHTML = '';
-            el.appendChild(icon);
-            el.appendChild(document.createTextNode(' ' + text));
-        }
-    }
-}
-
-// Initialize on DOM load
-document.addEventListener('DOMContentLoaded', initTranslations);
