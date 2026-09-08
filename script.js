@@ -249,17 +249,15 @@ function createProjectVisual(project) {
     visual.className = `project-visual project-visual--${project.id}`;
     visual.setAttribute("aria-hidden", "true");
 
-    if (project.id === "swipewear" && project.gallery?.length) {
-        project.gallery.slice(0, 3).forEach((image) => {
-            const element = document.createElement("img");
-            element.src = image.src;
-            element.alt = "";
-            element.loading = "lazy";
-            visual.append(element);
-        });
-        const badge = document.createElement("span");
-        badge.textContent = "SWIPE → LEARN → REFINE";
-        visual.append(badge);
+    if (project.id === "swipewear") {
+        visual.innerHTML = `
+            <div class="project-swipe-screen">
+                <div><b>SWIPEWEAR</b><span>For you</span></div>
+                <img src="assets/swipewear-app-feed-concept.png" alt="" loading="lazy">
+                <p><span>Denim layers</span><strong>€42</strong></p>
+                <footer><b>×</b><i>↺</i><strong>♥</strong></footer>
+            </div>
+            <span>SWIPE → LEARN → REFINE</span>`;
         return visual;
     }
 
@@ -273,11 +271,11 @@ function createProjectVisual(project) {
     }
 
     if (project.id === "car-damage" && project.gallery?.length) {
-        const image = document.createElement("img");
-        image.src = project.gallery[0].src;
-        image.alt = "";
-        image.loading = "lazy";
-        visual.append(image);
+        visual.innerHTML = `
+            <div class="project-car-screen">
+                <img src="assets/car-damage-sample.jpg" alt="" loading="lazy">
+                <i></i><i></i><b>DENT · 94%</b><span>MODEL PREVIEW</span>
+            </div>`;
         return visual;
     }
 
@@ -482,6 +480,7 @@ function populateProjectDialog(dialog, project) {
 
     renderProjectFlow(dialog.querySelector("[data-dialog-flow]"), project.flow);
     renderMetrics(dialog.querySelector("[data-dialog-metrics]"), project.metrics);
+    renderProjectPreview(dialog.querySelector("[data-dialog-preview]"), project);
     renderGallery(dialog.querySelector("[data-dialog-gallery]"), project.gallery || []);
     renderHighlights(dialog.querySelector("[data-dialog-highlights]"), project.highlights);
     renderStack(dialog.querySelector("[data-dialog-stack]"), project.stack);
@@ -525,6 +524,64 @@ function renderMetrics(container, metrics) {
         item.append(value, label);
         container.append(item);
     });
+}
+
+function renderProjectPreview(container, project) {
+    if (!container) return;
+    const markup = getProjectPreviewMarkup(project.id);
+    container.replaceChildren();
+    container.hidden = !markup;
+    if (!markup) return;
+
+    const canvas = document.createElement("div");
+    canvas.className = `preview-canvas preview-canvas--${project.id}`;
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.innerHTML = markup;
+
+    const caption = document.createElement("p");
+    caption.className = "preview-caption";
+    caption.textContent = translate("preview_note");
+    container.append(canvas, caption);
+}
+
+function getProjectPreviewMarkup(projectId) {
+    const previews = {
+        swipewear: `
+            <div class="preview-phone swipewear-phone">
+                <div class="preview-phone-top"><b>SWIPEWEAR</b><span>For you</span><i>•••</i></div>
+                <img src="assets/swipewear-app-feed-concept.png" alt="">
+                <div class="swipewear-product"><span>Denim layers</span><b>€42</b><small>Fits your relaxed streetwear profile</small></div>
+                <div class="swipewear-actions"><b>×</b><span>↺</span><strong>♥</strong></div>
+            </div>
+            <div class="preview-side-note"><span>STYLE SIGNAL</span><b>+ denim<br>+ neutral layers</b><small>Profile updates after each swipe</small></div>`,
+        "car-damage": `
+            <div class="inspection-window">
+                <header><b>VEHICLE INSPECTION</b><span>MODEL PREVIEW</span></header>
+                <div class="inspection-layout">
+                    <div class="car-stage"><img src="assets/car-damage-sample.jpg" alt=""><i class="damage-mask damage-mask--one"></i><i class="damage-mask damage-mask--two"></i><i class="damage-mask damage-mask--three"></i><span class="mask-tag tag-one">DENT</span><span class="mask-tag tag-two">BROKEN LAMP</span></div>
+                    <aside><p>DETECTIONS</p><div><span>Dent</span><b>94%</b></div><div><span>Broken lamp</span><b>89%</b></div><div><span>Scratch</span><b>81%</b></div><footer><span>Visible mask area</span><b>12.4%</b></footer></aside>
+                </div>
+            </div>`,
+        eventalpha: `
+            <div class="eventalpha-preview"><header><b>EVENTALPHA</b><span>RESEARCH MODE</span></header><div class="event-columns"><section><p>RAW MENTIONS</p><div>SEC filing <small>09:31</small></div><div>Newswire <small>09:32</small></div></section><b class="preview-arrow">→</b><section class="event-canonical"><p>CANONICAL EVENT</p><div><strong>Guidance revision</strong><small>2 sources · v2 · traceable</small></div></section><b class="preview-arrow">→</b><section><p>RISK GATE</p><div class="event-safe"><strong>RESEARCH ONLY</strong><small>Execution blocked</small></div></section></div></div>`,
+        planit: `
+            <div class="planit-preview"><div class="preview-phone planit-phone"><div class="phone-status"><span>9:41</span><b>● ● ●</b></div><small>AVAILABLE BALANCE</small><strong>12,480.00 <em>MAD</em></strong><div class="balance-line"><i></i><i></i><i></i><i></i><i></i></div><article><b>Offline entry</b><span>Pending sync</span></article><article><b>Transfer</b><span>Confirmed</span></article><footer><span>Home</span><span>Activity</span><span>Wallet</span></footer></div><div class="preview-side-note"><span>OFFLINE-FIRST</span><b>Record locally.<br>Reconcile once.</b><small>Explicit pending and confirmed states</small></div></div>`,
+        "merch-manager": `
+            <div class="merch-preview"><header><b>MERCH MANAGER</b><span>QUALITY CHECK</span></header><div class="merch-layout"><div class="art-canvas"><i></i><i></i><span>5000 × 5500</span></div><aside><p>READY FOR REVIEW</p><div><b>✓</b><span>Canvas size</span></div><div><b>✓</b><span>Transparent edge</span></div><div><b>✓</b><span>Marketplace rules</span></div><button>Approve asset</button></aside></div></div>`,
+        "smart-supply-chain": `
+            <div class="supply-preview"><header><b>STOCK PULSE</b><span>SAMPLE DATA</span></header><div class="supply-layout"><section><p>DAILY DEMAND</p><div class="supply-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div><small>History <em></em> Forecast</small></section><aside><p>REORDER SIGNAL</p><strong>Review</strong><span>Backtesting required before live use</span></aside></div></div>`,
+        "smart-skill-matrix": `
+            <div class="skills-preview"><header><b>SKILL MATRIX</b><span>TEAM VIEW</span></header><div class="matrix-layout"><section><p>ROLE EXPECTATIONS</p><div class="matrix-row"><b>Python</b><i></i><i></i><i></i><i></i><em>4/5</em></div><div class="matrix-row"><b>SQL</b><i></i><i></i><i></i><i class="soft"></i><em>3/5</em></div><div class="matrix-row"><b>MLOps</b><i></i><i></i><i class="soft"></i><i class="soft"></i><em>2/5</em></div></section><aside><span>GAP TO CLOSE</span><b>MLOps</b><small>Objective awaiting manager review</small></aside></div></div>`,
+        "house-prices": `
+            <div class="housing-preview"><header><b>HOUSING PIPELINE</b><span>EXPERIMENT REVIEW</span></header><div class="pipeline-steps"><div><b>01</b><span>Ingest</span></div><i>→</i><div><b>02</b><span>Split</span></div><i>→</i><div><b>03</b><span>Prepare</span></div><i>→</i><div class="pipeline-review"><b>04</b><span>Evaluate</span><small>Review</small></div></div><footer>Metrics are held for split-first evaluation.</footer></div>`,
+        "movie-recommender": `
+            <div class="movie-preview"><header><b>FILM FINDER</b><span>CONTENT SIMILARITY</span></header><p>Because you selected <strong>Arrival</strong></p><div class="movie-row"><i></i><i></i><i></i><i></i><i></i></div><footer><span>Tags → vectors → cosine similarity</span><b>TOP 5</b></footer></div>`,
+        noqta: `
+            <div class="noqta-preview"><header><b>NOQTA</b><span>STUDENT PROGRESS</span></header><div class="noqta-layout"><aside><i></i><i></i><i></i><i></i></aside><section><p>TERM SUMMARY</p><div class="noqta-stats"><b>14.8<small>average</small></b><b>96%<small>attendance</small></b></div><article><span>Mathematics</span><i><b></b></i></article><article><span>Science</span><i><b></b></i></article></section></div></div>`,
+        shobus: `
+            <div class="shobus-preview"><header><b>SHOBUS</b><span>STORE FRONT</span></header><div class="shop-layout"><aside><strong>New arrivals</strong><small>Built on a tailored commerce workflow</small><button>Explore</button></aside><section><i></i><i></i><i></i><i></i></section></div></div>`
+    };
+    return previews[projectId] || "";
 }
 
 function renderGallery(container, gallery) {

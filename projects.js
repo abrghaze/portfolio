@@ -58,12 +58,7 @@ window.portfolioProjects = [
             { value: "15", label: tri("mobile screens", "écrans mobiles", "pantallas móviles") }
         ],
         stack: ["Python", "FastAPI", "FashionSigLIP", "pgvector", "PostgreSQL", "React Native", "Expo"],
-        gallery: [
-            { src: "assets/swipewear-streetwear.jpg", alt: tri("Streetwear reference used by SwipeWear", "Référence streetwear utilisée par SwipeWear", "Referencia streetwear usada por SwipeWear") },
-            { src: "assets/swipewear-vintage.jpg", alt: tri("Vintage fashion reference used by SwipeWear", "Référence vintage utilisée par SwipeWear", "Referencia vintage usada por SwipeWear") },
-            { src: "assets/swipewear-minimalist.jpg", alt: tri("Minimalist fashion reference used by SwipeWear", "Référence minimaliste utilisée par SwipeWear", "Referencia minimalista usada por SwipeWear") },
-            { src: "assets/swipewear-techwear.jpg", alt: tri("Techwear reference used by SwipeWear", "Référence techwear utilisée par SwipeWear", "Referencia techwear usada por SwipeWear") }
-        ]
+        gallery: []
     },
     {
         id: "eventalpha",
