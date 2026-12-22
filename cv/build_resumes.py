@@ -1,212 +1,225 @@
-"""Build consistent, ATS-friendly portfolio resumes in English, French and Spanish.
+"""Generate only the Spanish portfolio résumé with ReportLab.
 
-Run from the portfolio root with: python cv/build_resumes.py
-The generated PDFs deliberately use only text labels (rather than decorative icons)
-so contact details remain readable to applicant tracking systems.
+From the portfolio root, run: python cv/build_resumes.py
+
+French and English use the approved, photo-based LaTeX exports. When updating
+them, copy the non-ATS AI Engineering PDFs directly, preserving the public paths:
+    Amine_Abarghaz_Ingenieur_IA_FR.pdf  -> cv/amine_abarghaz_cv_fr.pdf
+    Amine_Abarghaz_AI_Engineer_EN.pdf   -> cv/amine_abarghaz_cv_en.pdf
 """
 
 from html import escape
+from io import BytesIO
 from pathlib import Path
 
-from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate
 
 
-ROOT = Path(__file__).resolve().parent
-NAVY = colors.HexColor("#102B46")
-BLUE = colors.HexColor("#2166B1")
-TEXT = colors.HexColor("#252B33")
-MUTED = colors.HexColor("#647080")
-RULE = colors.HexColor("#B8C8DB")
+OUTPUT = Path(__file__).resolve().with_name("amine_abarghaz_cv_es.pdf")
+NAVY = "#102B46"
+BLUE = "#2166B1"
+TEXT = "#252B33"
+MUTED = "#506279"
+RULE = "#B8C8DB"
+
+TITLE = "Ingeniero de IA | IA generativa, sistemas de recomendación y análisis predictivo"
+PROFILE = (
+    "Soy ingeniero en sistemas de información y desarrollo aplicaciones de inteligencia artificial en Python. "
+    "En Tessi diseñé un asistente multiagente que utiliza modelos de lenguaje locales para convertir "
+    "especificaciones funcionales confidenciales en escenarios de prueba."
+)
+
+EXPERIENCE = [
+    (
+        "Ingeniero de IA en prácticas - Proyecto de fin de carrera",
+        "Tessi, Oujda",
+        "feb. 2026 - ago. 2026",
+        [
+            "Desarrollé Smart DI, un sistema multiagente que genera planes de pruebas y matrices de transferencia "
+            "de archivos a partir de las especificaciones de los clientes.",
+            "Diseñé un flujo de generación aumentada por recuperación (RAG) que segmenta documentos y recupera "
+            "los fragmentos relevantes para cada tarea.",
+            "Automaticé la clasificación de las reglas de facturación y coordiné los agentes con LangGraph. "
+            "Ejecuté los modelos de lenguaje con Ollama en local para proteger la información del cliente.",
+            "Desarrollé una API REST con FastAPI y una interfaz en React y TypeScript para supervisar los procesos, "
+            "consultar registros y validar los documentos generados.",
+            "Comprobé la coherencia de las facturas XML y de las plantillas JRXML antes de la revisión funcional.",
+        ],
+    ),
+    (
+        "Ingeniero y científico de datos",
+        "TE Connectivity",
+        "jul. 2025 - sept. 2025",
+        [
+            "Automaticé la recopilación, limpieza y validación de datos de recursos humanos con Python y pandas "
+            "mediante procesos ETL orquestados con Apache Airflow.",
+            "Diseñé un almacén de datos en PostgreSQL para comparar las competencias de cada empleado con los "
+            "requisitos de los puestos e identificar las diferencias.",
+            "Creé un motor de recomendación con scikit-learn para identificar los perfiles más adecuados para cada puesto.",
+        ],
+    ),
+    (
+        "Analista de datos e inteligencia de negocio",
+        "Agencia de Desarrollo del Norte",
+        "jul. 2024 - ago. 2024",
+        [
+            "Recogí las necesidades de información de los equipos y consolidé los datos de los proyectos con Talend y SQL.",
+            "Creé medidas DAX y paneles de Power BI para comparar los presupuestos y seguir el avance de los proyectos.",
+        ],
+    ),
+]
+
+SKILLS = [
+    ("IA generativa", "Modelos de lenguaje locales, LangGraph, Ollama, RAG, sistemas multiagente"),
+    ("Aprendizaje automático", "Python, scikit-learn, TensorFlow, LSTM, Prophet, series temporales"),
+    ("Búsqueda vectorial", "Embeddings, pgvector, HNSW, similitud del coseno, FashionSigLIP"),
+    ("Ingeniería de datos", "SQL, PostgreSQL, pandas, procesos ETL, Apache Airflow, Talend"),
+    ("Desarrollo y MLOps", "FastAPI, React, TypeScript, ZenML, MLflow, Docker, Git"),
+    ("Idiomas", "Árabe (nativo), francés (profesional), inglés (profesional)"),
+]
+
+PROJECTS = [
+    (
+        "SwipeWear",
+        "Recomendación visual de prendas",
+        2026,
+        "https://github.com/hamza-bouda/SwipeWear",
+        "Diseñé un motor que codifica imágenes con FashionSigLIP y busca prendas similares mediante un índice HNSW "
+        "en pgvector. El sistema ajusta el orden de los resultados según el presupuesto y las preferencias del usuario.",
+    ),
+    (
+        "Smart Supply Chain",
+        "Previsión de la demanda por producto",
+        2025,
+        "https://github.com/abrghaze/Smart-Supply-Chain",
+        "Extraje las ventas de Odoo mediante XML-RPC y preparé las series temporales por producto. En este prototipo "
+        "entrené una red LSTM con TensorFlow para estimar la demanda a corto plazo y usé Prophet para modelar la estacionalidad.",
+    ),
+    (
+        "House Price Prediction",
+        "Estimación del precio de la vivienda",
+        2025,
+        "https://github.com/abrghaze/house_prices_predictor",
+        "Orquesté la preparación de los datos y el entrenamiento de un modelo de regresión lineal con ZenML. Integré "
+        "MLflow para registrar los experimentos y ejecutar predicciones por lotes en local.",
+    ),
+]
+
+CERTIFICATIONS = [
+    ("Google", [
+        ("Business Intelligence", "https://www.coursera.org/account/accomplishments/specialization/06N8DL61KQ0R"),
+        ("Advanced Data Analytics", "https://www.coursera.org/account/accomplishments/specialization/1PYMOR73Y5DI"),
+    ]),
+    ("Oracle", [
+        ("Analytics Cloud Professional", "https://catalog-education.oracle.com/pls/certview/sharebadge?id=B7AEA2BC97CA128D3C6896674CD42984612FA84A0653E87D237BEE8334B1A3BB"),
+        ("OCI DevOps Professional", "https://catalog-education.oracle.com/pls/certview/sharebadge?id=E573188067EDCC83E15BFA824F4B829B0E18C04FB5DD8B21B31B7119C2D5E2BF"),
+        ("Generative AI Professional", "https://catalog-education.oracle.com/pls/certview/sharebadge?id=4A6BF7FCCB4D2A9C3913F2A4180DCD7F23CDF5E13E7D49B9A9EDA3BFFB81729A"),
+    ]),
+    ("", [
+        ("Data Science Professional", "https://catalog-education.oracle.com/pls/certview/sharebadge?id=43D88AC432E72C91C1E42A343AB68198551BEC60AA85C4DAAC97A88EE7ACB98E"),
+        ("AI Vector Search Professional", "https://catalog-education.oracle.com/pls/certview/sharebadge?id=74216642D4F0E255CE1F8CC50758461A73760751FB3CDB46701CDBA3AAFFA207"),
+    ]),
+    ("Salesforce", [
+        ("Sales Operations", "https://www.coursera.org/account/accomplishments/specialization/GPO5ZPKPLAK5"),
+    ]),
+]
 
 
-RESUMES = {
-    "en": {
-        "file": "amine_abarghaz_cv_en.pdf",
-        "title": "AI Engineer | RAG, recommendation systems and computer vision",
-        "contact": "Phone: +212 675 486802  |  Email: amine17abrghaze@gmail.com  |  Casablanca, Morocco",
-        "links": "LinkedIn: linkedin.com/in/amine-abarghaz-670243256  |  GitHub: github.com/abrghaze  |  Portfolio: abrghaze.github.io/portfolio",
-        "profile": "AI Engineer focused on document automation, recommendation systems and computer vision. I build AI applications from data preparation and retrieval to Python APIs and usable interfaces, with attention to confidentiality, traceability and clear system behavior.",
-        "experience": [
-            ("AI Engineer - Final-Year Internship", "TESSI, Oujda", "Feb. 2026 - Aug. 2026", [
-                "Built a local LangGraph multi-agent application for document analysis and integration deliverables, using Ollama-hosted LLMs to protect confidential data.",
-                "Designed a RAG workflow for extraction, chunking, contextual retrieval and generation across business and technical documents.",
-                "Developed modular Python/FastAPI and React/TypeScript services with validation, logging and a processing-monitoring interface.",
-            ]),
-            ("Data Engineer & Data Scientist", "TE Connectivity", "Jul. 2025 - Sep. 2025", [
-                "Implemented automated ETL pipelines for HR-data collection and cleaning with Python, Pandas and Airflow.",
-                "Designed a PostgreSQL data warehouse and profile-recommendation algorithms with scikit-learn.",
-            ]),
-            ("Data Analyst & BI", "Northern Development Agency", "Jul. 2024 - Aug. 2024", [
-                "Structured a decision-support data warehouse, migrated data with Talend, Python and SQL, and built Power BI / DAX reporting.",
-            ]),
-        ],
-        "skills": [
-            ("Applied AI", "Python, scikit-learn, YOLOv8, PyTorch, computer vision"),
-            ("Generative AI", "LangGraph, RAG, Ollama, LLM workflows, vector retrieval"),
-            ("Recommendation", "FashionSigLIP, embeddings, pgvector, HNSW, cosine similarity"),
-            ("Data & delivery", "Pandas, SQL, PostgreSQL, Airflow, FastAPI, Docker, Git"),
-            ("Interfaces", "React, React Native, Expo, TypeScript"),
-            ("Languages", "Arabic (native), French (fluent), English (professional)"),
-        ],
-        "projects": [
-            ("SwipeWear - Visual fashion recommendation", "Collaborative product | 2026", "Built the AI/backend architecture around FashionSigLIP image embeddings, pgvector/HNSW retrieval, preference updates and a React Native/Expo experience that adapts to swipe feedback."),
-            ("Car Damage Detection", "Computer vision prototype | 2025", "Developed a YOLOv8 segmentation workflow for six vehicle-damage classes with a FastAPI inference API and React inspection interface. The output reports class, confidence and visible mask area; it does not estimate repair cost."),
-            ("EventAlpha", "Event intelligence research foundation | 2026", "Built traceable event-ingestion, evidence, versioning, replay and deterministic risk-control foundations with FastAPI, PostgreSQL and Next.js. The work is for research and explicitly does not enable live trading."),
-        ],
-        "certifications": "Google Advanced Data Analytics Professional Certificate | Oracle: Data Science Professional, AI Vector Search Professional, Generative AI Professional, Cloud Infrastructure Certified DevOps Professional",
-        "education": "Engineering Degree - AI & Information Systems | National School of Applied Sciences of Oujda (ENSAO) | 2021 - 2026",
-    },
-    "fr": {
-        "file": "amine_abarghaz_cv_fr.pdf",
-        "title": "Ingenieur IA | RAG, systemes de recommandation et vision par ordinateur",
-        "contact": "Telephone : +212 675 486802  |  E-mail : amine17abrghaze@gmail.com  |  Casablanca, Maroc",
-        "links": "LinkedIn : linkedin.com/in/amine-abarghaz-670243256  |  GitHub : github.com/abrghaze  |  Portfolio : abrghaze.github.io/portfolio",
-        "profile": "Ingenieur IA axe sur l'automatisation documentaire, les systemes de recommandation et la vision par ordinateur. Je construis des applications IA de la preparation des donnees et du retrieval jusqu'aux API Python et interfaces utiles, avec une attention a la confidentialite, la tracabilite et la clarte du comportement systeme.",
-        "experience": [
-            ("Ingenieur IA - Stage de fin d'etudes", "TESSI, Oujda", "Fevr. 2026 - Aout 2026", [
-                "Construction d'une application multi-agents locale avec LangGraph pour l'analyse documentaire et les livrables d'integration, avec des LLM executes par Ollama pour proteger les donnees confidentielles.",
-                "Conception d'un workflow RAG couvrant extraction, decoupage, retrieval contextuel et generation sur des documents metier et techniques.",
-                "Developpement de services modulaires Python/FastAPI et React/TypeScript avec validation, journalisation et interface de suivi des traitements.",
-            ]),
-            ("Data Engineer & Data Scientist", "TE Connectivity", "Juil. 2025 - Sept. 2025", [
-                "Mise en place de pipelines ETL automatises pour la collecte et le nettoyage de donnees RH avec Python, Pandas et Airflow.",
-                "Conception d'un data warehouse PostgreSQL et d'algorithmes de recommandation de profils avec scikit-learn.",
-            ]),
-            ("Data Analyst & BI", "Agence de Developpement du Nord", "Juil. 2024 - Aout 2024", [
-                "Structuration d'un entrepot decisionnel, migration de donnees avec Talend, Python et SQL, puis creation de rapports Power BI / DAX.",
-            ]),
-        ],
-        "skills": [
-            ("IA appliquee", "Python, scikit-learn, YOLOv8, PyTorch, vision par ordinateur"),
-            ("IA generative", "LangGraph, RAG, Ollama, workflows LLM, retrieval vectoriel"),
-            ("Recommandation", "FashionSigLIP, embeddings, pgvector, HNSW, similarite cosinus"),
-            ("Data & livraison", "Pandas, SQL, PostgreSQL, Airflow, FastAPI, Docker, Git"),
-            ("Interfaces", "React, React Native, Expo, TypeScript"),
-            ("Langues", "Arabe (natif), francais (courant), anglais (professionnel)"),
-        ],
-        "projects": [
-            ("SwipeWear - Recommandation visuelle de mode", "Produit collaboratif | 2026", "Architecture IA/backend autour des embeddings d'images FashionSigLIP, du retrieval pgvector/HNSW, de la mise a jour des preferences et d'une experience React Native/Expo adaptee aux swipes."),
-            ("Detection de degats automobiles", "Prototype de vision par ordinateur | 2025", "Developpement d'un workflow de segmentation YOLOv8 pour six classes de degats, avec API FastAPI et interface React d'inspection. Le resultat indique classe, confiance et surface visible ; il n'estime pas le cout de reparation."),
-            ("EventAlpha", "Fondation de recherche en intelligence evenementielle | 2026", "Construction de fondations tracables d'ingestion d'evenements, preuves, versioning, replay et controles de risque deterministes avec FastAPI, PostgreSQL et Next.js. Le projet reste oriente recherche et ne permet pas de trading reel."),
-        ],
-        "certifications": "Google Advanced Data Analytics Professional Certificate | Oracle : Data Science Professional, AI Vector Search Professional, Generative AI Professional, Cloud Infrastructure Certified DevOps Professional",
-        "education": "Diplome d'ingenieur - IA & Systemes d'Information | Ecole Nationale des Sciences Appliquees d'Oujda (ENSAO) | 2021 - 2026",
-    },
-    "es": {
-        "file": "amine_abarghaz_cv_es.pdf",
-        "title": "Ingeniero de IA | RAG, sistemas de recomendacion y vision por computador",
-        "contact": "Telefono: +212 675 486802  |  Email: amine17abrghaze@gmail.com  |  Casablanca, Marruecos",
-        "links": "LinkedIn: linkedin.com/in/amine-abarghaz-670243256  |  GitHub: github.com/abrghaze  |  Portafolio: abrghaze.github.io/portfolio",
-        "profile": "Ingeniero de IA centrado en automatizacion documental, sistemas de recomendacion y vision por computador. Construyo aplicaciones de IA desde la preparacion de datos y la recuperacion hasta APIs Python e interfaces utiles, con atencion a la confidencialidad, la trazabilidad y un comportamiento claro del sistema.",
-        "experience": [
-            ("Ingeniero de IA - Practicas de fin de carrera", "TESSI, Oujda", "Feb. 2026 - Ago. 2026", [
-                "Construccion de una aplicacion local multiagente con LangGraph para analisis documental y entregables de integracion, con LLM ejecutados mediante Ollama para proteger datos confidenciales.",
-                "Diseno de un flujo RAG de extraccion, segmentacion, recuperacion contextual y generacion para documentos tecnicos y de negocio.",
-                "Desarrollo de servicios modulares Python/FastAPI y React/TypeScript con validacion, registro e interfaz de seguimiento de procesos.",
-            ]),
-            ("Ingeniero de Datos & Cientifico de Datos", "TE Connectivity", "Jul. 2025 - Sep. 2025", [
-                "Implementacion de pipelines ETL automatizados para recopilar y limpiar datos de RR. HH. con Python, Pandas y Airflow.",
-                "Diseno de un data warehouse PostgreSQL y algoritmos de recomendacion de perfiles con scikit-learn.",
-            ]),
-            ("Analista de Datos & BI", "Agencia de Desarrollo del Norte", "Jul. 2024 - Ago. 2024", [
-                "Estructuracion de un almacen de datos para decision, migracion con Talend, Python y SQL, y creacion de informes Power BI / DAX.",
-            ]),
-        ],
-        "skills": [
-            ("IA aplicada", "Python, scikit-learn, YOLOv8, PyTorch, vision por computador"),
-            ("IA generativa", "LangGraph, RAG, Ollama, flujos LLM, recuperacion vectorial"),
-            ("Recomendacion", "FashionSigLIP, embeddings, pgvector, HNSW, similitud coseno"),
-            ("Datos y entrega", "Pandas, SQL, PostgreSQL, Airflow, FastAPI, Docker, Git"),
-            ("Interfaces", "React, React Native, Expo, TypeScript"),
-            ("Idiomas", "Arabe (nativo), frances (fluido), ingles (profesional)"),
-        ],
-        "projects": [
-            ("SwipeWear - Recomendacion visual de moda", "Producto colaborativo | 2026", "Arquitectura de IA/backend con embeddings de imagen FashionSigLIP, recuperacion pgvector/HNSW, actualizacion de preferencias y una experiencia React Native/Expo que se adapta a los swipes."),
-            ("Deteccion de danos en vehiculos", "Prototipo de vision por computador | 2025", "Desarrollo de un flujo de segmentacion YOLOv8 para seis clases de dano, con API FastAPI e interfaz React de inspeccion. La salida informa clase, confianza y area visible; no estima coste de reparacion."),
-            ("EventAlpha", "Base de investigacion de inteligencia de eventos | 2026", "Construccion de bases trazables de ingesta de eventos, evidencia, versionado, replay y controles de riesgo deterministas con FastAPI, PostgreSQL y Next.js. El proyecto es de investigacion y no permite trading en vivo."),
-        ],
-        "certifications": "Google Advanced Data Analytics Professional Certificate | Oracle: Data Science Professional, AI Vector Search Professional, Generative AI Professional, Cloud Infrastructure Certified DevOps Professional",
-        "education": "Titulo de Ingenieria - IA y Sistemas de Informacion | Escuela Nacional de Ciencias Aplicadas de Oujda (ENSAO) | 2021 - 2026",
-    },
-}
-
-
-def make_styles():
-    styles = getSampleStyleSheet()
-    return {
-        "name": ParagraphStyle("name", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=22, leading=25, textColor=NAVY, alignment=TA_CENTER, spaceAfter=2),
-        "title": ParagraphStyle("title", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9.5, leading=12, textColor=BLUE, alignment=TA_CENTER, spaceAfter=5),
-        "contact": ParagraphStyle("contact", parent=styles["Normal"], fontName="Helvetica", fontSize=7.7, leading=10, textColor=TEXT, alignment=TA_CENTER),
-        "link": ParagraphStyle("link", parent=styles["Normal"], fontName="Helvetica", fontSize=7.2, leading=9, textColor=BLUE, alignment=TA_CENTER, spaceAfter=5),
-        "section": ParagraphStyle("section", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9.2, leading=11, textColor=NAVY, spaceBefore=4, spaceAfter=2),
-        "body": ParagraphStyle("body", parent=styles["Normal"], fontName="Helvetica", fontSize=7.8, leading=10.1, textColor=TEXT, spaceAfter=2),
-        "entry": ParagraphStyle("entry", parent=styles["Normal"], fontName="Helvetica", fontSize=7.8, leading=9.6, textColor=TEXT, spaceAfter=1),
-        "bullet": ParagraphStyle("bullet", parent=styles["Normal"], fontName="Helvetica", fontSize=7.55, leading=9.4, textColor=TEXT, leftIndent=8, firstLineIndent=-5, spaceAfter=0.5),
-        "skills": ParagraphStyle("skills", parent=styles["Normal"], fontName="Helvetica", fontSize=7.55, leading=9.6, textColor=TEXT, spaceAfter=1.2),
-        "project": ParagraphStyle("project", parent=styles["Normal"], fontName="Helvetica", fontSize=7.65, leading=9.7, textColor=TEXT, spaceAfter=1.5),
-    }
-
-
-def section(story, label, styles):
-    story.append(Paragraph(escape(label.upper()), styles["section"]))
-    story.append(HRFlowable(width="100%", thickness=0.55, color=RULE, spaceBefore=0, spaceAfter=2))
-
-
-def build_resume(language, data):
-    output = ROOT / data["file"]
-    doc = SimpleDocTemplate(
-        str(output),
-        pagesize=A4,
-        leftMargin=15 * mm,
-        rightMargin=15 * mm,
-        topMargin=12 * mm,
-        bottomMargin=11 * mm,
-        title=f"Amine Abarghaz - {data['title']}",
-        author="Amine Abarghaz",
+def font(name, size, leading, *, bold=False, color=TEXT, **kwargs):
+    return ParagraphStyle(
+        name, fontName="Helvetica-Bold" if bold else "Helvetica",
+        fontSize=size, leading=leading, textColor=color, **kwargs,
     )
-    styles = make_styles()
+
+
+def link(text, url):
+    return f'<a href="{escape(url)}" color="{BLUE}">{escape(text)}</a>'
+
+
+def build_spanish():
+    # Render in memory so a second page cannot replace the approved single-page PDF.
+    buffer = BytesIO()
+    doc = SimpleDocTemplate(
+        buffer, pagesize=A4, invariant=1, leftMargin=15 * mm, rightMargin=15 * mm,
+        topMargin=11 * mm, bottomMargin=10 * mm, title=f"Amine Abarghaz - {TITLE}",
+        author="Amine Abarghaz", lang="es",
+    )
+    name = font("name", 22, 25, bold=True, color=NAVY, alignment=TA_CENTER, spaceAfter=2)
+    title = font("title", 10.5, 13, bold=True, color=BLUE, alignment=TA_CENTER, spaceAfter=4)
+    contact = font("contact", 9, 12, alignment=TA_CENTER)
+    profiles = font("profiles", 8.5, 12, alignment=TA_CENTER)
+    heading = font("heading", 10, 13, bold=True, color=NAVY, spaceBefore=6, spaceAfter=1)
+    body = font("body", 9, 11.5, spaceAfter=2)
+    entry = font("entry", 9.1, 12, spaceAfter=1.5, spaceBefore=3)
+    bullet = font("bullet", 9, 11.5, leftIndent=9, firstLineIndent=-5.5, spaceAfter=1.5)
+    email = "amine17abrghaze@gmail.com"
+    contact_line = " &nbsp; | &nbsp; ".join([
+        link("+212 675 486 802", "tel:+212675486802"),
+        link(email, "mailto:" + email),
+        "Casablanca, Marruecos",
+    ])
+    profile_line = " &nbsp; | &nbsp; ".join([
+        link("linkedin.com/in/amine-abarghaz-670243256", "https://www.linkedin.com/in/amine-abarghaz-670243256/"),
+        link("github.com/abrghaze", "https://github.com/abrghaze"),
+        link("abrghaze.github.io/portfolio", "https://abrghaze.github.io/portfolio/"),
+    ])
     story = [
-        Paragraph("AMINE ABARGHAZ", styles["name"]),
-        Paragraph(escape(data["title"]), styles["title"]),
-        Paragraph(escape(data["contact"]), styles["contact"]),
-        Paragraph(escape(data["links"]), styles["link"]),
+        Paragraph("AMINE ABARGHAZ", name),
+        Paragraph(escape(TITLE), title),
+        Paragraph(contact_line, contact),
+        Paragraph(profile_line, profiles),
     ]
 
-    section(story, {"en": "Profile", "fr": "Profil", "es": "Perfil"}[language], styles)
-    story.append(Paragraph(escape(data["profile"]), styles["body"]))
+    def section(label):
+        story.append(Paragraph(label.upper(), heading))
+        story.append(HRFlowable(width="100%", thickness=0.6, color=RULE, spaceAfter=3))
 
-    section(story, {"en": "Professional experience", "fr": "Experiences professionnelles", "es": "Experiencia profesional"}[language], styles)
-    for role, company, dates, bullets in data["experience"]:
-        heading = f"<b>{escape(role)}</b> <font color='#647080'>| {escape(company)} | {escape(dates)}</font>"
-        entry = [Paragraph(heading, styles["entry"])]
-        entry.extend(Paragraph(f"&bull; {escape(bullet)}", styles["bullet"]) for bullet in bullets)
-        story.append(KeepTogether(entry))
+    section("Perfil")
+    story.append(Paragraph(PROFILE, body))
+    section("Experiencia profesional")
+    for role, company, dates, details in EXPERIENCE:
+        label = f"<b>{role}</b> <font color='{MUTED}'>| {company} | {dates}</font>"
+        group = [Paragraph(label, entry)]
+        group.extend(Paragraph(f"- {line}", bullet) for line in details)
+        story.append(KeepTogether(group))
 
-    section(story, {"en": "Key skills", "fr": "Competences cles", "es": "Competencias clave"}[language], styles)
-    for label, details in data["skills"]:
-        story.append(Paragraph(f"<b>{escape(label)}:</b> {escape(details)}", styles["skills"]))
+    section("Competencias clave")
+    for field, value in SKILLS:
+        story.append(Paragraph(f"<b>{field}</b> &nbsp; {value}", body))
 
-    section(story, {"en": "Selected projects", "fr": "Projets selectionnes", "es": "Proyectos seleccionados"}[language], styles)
-    for title, type_and_year, description in data["projects"]:
-        text = f"<b>{escape(title)}</b> <font color='#2166B1'>| {escape(type_and_year)}</font><br/>{escape(description)}"
-        story.append(Paragraph(text, styles["project"]))
+    section("Proyectos personales")
+    for project, field, year, url, details in PROJECTS:
+        label = f"<b>{link(project, url)}</b> <font color='{MUTED}'>| {field} | {year}</font>"
+        story.extend([Paragraph(label, entry), Paragraph(details, body)])
 
-    section(story, {"en": "Certifications", "fr": "Certifications", "es": "Certificaciones"}[language], styles)
-    story.append(Paragraph(escape(data["certifications"]), styles["body"]))
+    section("Certificaciones")
+    continuation = font("continuation", 9, 11.5, leftIndent=34, spaceAfter=2)
+    for issuer, credentials in CERTIFICATIONS:
+        links = " &nbsp; | &nbsp; ".join(link(label, url) for label, url in credentials)
+        if issuer:
+            story.append(Paragraph(f"<b>{issuer}</b> &nbsp; {links}", body))
+        else:
+            story.append(Paragraph(links, continuation))
 
-    section(story, {"en": "Education", "fr": "Formation", "es": "Formacion"}[language], styles)
-    story.append(Paragraph(escape(data["education"]), styles["body"]))
+    section("Formación")
+    story.append(Paragraph(
+        "<b>Diploma de Ingeniería en Gestión y Gobernanza de los Sistemas de Información (MGSI)</b><br/>"
+        "Escuela Nacional de Ciencias Aplicadas de Oujda (ENSAO) | 2021 - 2026", body,
+    ))
+    story.append(Paragraph(
+        "<b>Bachillerato en Ciencias Físicas con mención de sobresaliente</b> | Lycée Ali Ben Berry, Taza | 2021", body,
+    ))
 
     doc.build(story)
-    return output
+    if doc.page != 1:
+        raise ValueError(f"Expected a one-page Spanish résumé, got {doc.page} pages")
+    return buffer.getvalue()
 
 
 if __name__ == "__main__":
-    for language, resume in RESUMES.items():
-        pdf = build_resume(language, resume)
-        print(pdf.name)
+    OUTPUT.write_bytes(build_spanish())
+    print(OUTPUT.name)
